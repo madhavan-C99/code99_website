@@ -1,0 +1,288 @@
+/* ----------------------------------------
+   MAIN SECTION (desktop baseline)
+----------------------------------------- */
+.company-expects {
+  width: 100%;
+  max-width: 1400px;
+  min-height: 85vh;    
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------
+   HEADER
+----------------------------------------- */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.header h2 {
+  font-size: 30px;
+  font-weight: 600;
+  font-family: "poppins";
+}
+.sub {
+  font-size: 15px;
+  color: #666;
+  max-width: 760px;
+  margin: 15px auto 0;
+  line-height: 1.5;
+}
+
+
+
+/* ----------------------------------------
+   TWO COLUMNS LAYOUT
+----------------------------------------- */
+.columns {
+  display: flex;
+  gap: 70px;
+  justify-content: center;
+  margin-top: 3%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+/* ----------------------------------------
+   CARD + ICON
+----------------------------------------- */
+.card-wrap {
+  width: 100%;
+  position: relative;
+}
+
+.icon {
+  position: absolute;
+  left: -35px;        /* simple left offset */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 65px;        /* bigger icon */
+  height: 65px;
+  background: #AEE86C;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.icon img {
+  width: 60%;
+  height: 60%;
+  margin: auto;
+}
+
+/* CARD BOX */
+.card {
+  border: 1px solid gray;
+  border-radius: 15px;
+  padding: 25px 25px 25px 70px;
+  background: #ffffff;
+  text-align: left;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* equal height (desktop) */
+.fixed-height {
+  height: 220px;
+}
+
+.card-title {
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.card-text {
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 450px;
+  color: #666;
+  text-align: justify;
+}
+
+
+
+
+
+
+
+
+
+
+/* Safety: ensure box-sizing consistent */
+.company-expects, .company-expects * { box-sizing: border-box; }
+
+/* Remove the large min-height on smaller screens to avoid clipping */
+@media (max-width: 991.98px) {
+  .company-expects { min-height: auto; margin: 40px auto; padding: 0 12px; }
+}
+
+/* ------------------------ XS: Mobile portrait <=575.98px ------------------------ */
+/* Stack everything, show cards full width, move icon inside left edge, center header */
+@media (max-width: 575.98px) {
+  .company-expects { max-width: 100%; margin: 30px auto; }
+
+  .header { text-align: center; padding: 0 8px; }
+  .header h2 { font-size: 20px; line-height: 1.15; margin-bottom: 8px; }
+  .sub { font-size: 14px; max-width: 100%; margin: 0 auto 18px; padding: 0 6px; }
+
+  /* columns -> single column grid */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    width: 98%;
+    padding: 0 6px;
+    margin-left: 20px;
+  }
+
+  .column { align-items: stretch; gap: 14px; }
+
+  /* card-wrap full width and a bit taller to accommodate icon */
+  .card-wrap {
+    width: 100%;
+    position: relative;
+  }
+
+  /* reposition icon to overlap card top-left inside */
+  .icon {
+    position: absolute;
+    left: -25px;
+    top: 40%;
+    transform: none;
+    width: 56px;
+    height: 56px;
+  }
+  .icon img { width: 60%; height: 60%; }
+
+  /* card becomes full-width box with left padding that accommodates the icon */
+  .card {
+    border-radius: 12px;
+  }
+
+  .fixed-height { height: auto; } /* allow growing text */
+  .card-title { font-size: 18px; text-align: center; margin-bottom: 8px; }
+  .card-text { font-size: 14px; max-width: 100%; color: #666; }
+
+  /* ensure spacing between icon and card content */
+  .card-wrap + .card-wrap { margin-top: 6px; }
+}
+
+/* ------------------------ SM: 576px - 767.98px (large phones) ------------------------ */
+/* Still stacked, slightly larger typography and icons */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .company-expects { max-width: 100%; margin: 40px auto; padding: 0 12px; }
+
+  .header h2 { font-size: 22px; }
+  .sub { font-size: 14px; max-width: 92%; margin: 8px auto 20px; }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 98%;
+    padding: 0 8px;
+    margin-left: 20px;
+  }
+
+  .icon { left: -30px; top: 90px; width: 60px; height: 60px; }
+  .icon img { width: 60%; height: 60%;  }
+
+  .card { padding: 24px 20px 20px 92px; border-radius: 14px; }
+  .fixed-height { height: auto; }
+  .card-title { font-size: 20px; }
+  .card-text { font-size: 14px; }
+}
+
+/* ------------------------ MD: 768px - 991.98px (tablet) ------------------------ */
+/* Two-column layout but narrower columns; icons remain outside card but smaller offset */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .company-expects { max-width: 980px; margin: 50px auto; }
+
+  .header h2 { font-size: 24px; }
+  .sub { font-size: 15px; max-width: 720px; margin-bottom: 28px; }
+
+  /* switch to two columns with responsive widths */
+  .columns {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    padding: 0 12px;
+    margin-left: 20px;
+  }
+
+  .column { flex: 1 1 0; align-items: stretch; gap: 18px; }
+
+  .card-wrap { position: relative; width: 100%; }
+  .icon { left: -25px; top: 30x; transform: translateY(-50%); width: 58px; height: 58px; }
+  .icon img { width: 60%; height: 60%; }
+
+  /* give cards comfortable padding for tablet */
+  .card { padding: 35px; border-radius: 14px; }
+  .fixed-height { height: 250px; } 
+  .card-title { font-size: 22px; }
+  .card-text { font-size: 14px; max-width: 100%; }
+}
+
+/* ------------------------ LG: 992px - 1199.98px (small laptop) ------------------------ */
+/* Desktop baseline: two columns, full-size icons offset to left as in original design */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .company-expects { max-width: 1100px; margin: 60px auto; }
+
+  .header h2 { font-size: 28px; }
+  .sub { font-size: 15px; max-width: 760px; margin-bottom: 30px; }
+
+  .columns { display: flex; gap: 50px; justify-content: center; padding: 0 16px; margin-left: 30px; }
+  .column { flex: 1 1 0; gap: 28px; align-items: center; }
+
+  .card-wrap { width: 100%; position: relative; }
+  .icon { left: -35px; top: 50%; transform: translateY(-50%); width: 65px; height: 65px; }
+  .icon img { width: 60%; height: 60%; }
+
+  .card { padding: 25px 25px 25px 70px; border-radius: 15px; }
+  .fixed-height { height: 220px; }
+  .card-title { font-size: 30px; text-align: center; }
+  .card-text { font-size: 13px; max-width: 450px; }
+}
+
+/* ------------------------ XL: 1200px - 1399.98px (larger desktop) ------------------------ */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .company-expects { max-width: 1300px; margin: 60px auto; }
+  .header h2 { font-size: 30px; }
+  .sub { font-size: 15px; max-width: 760px; margin-bottom: 30px; }
+
+  .columns { display: flex; gap: 60px; justify-content: center; padding: 0 20px; margin-left: 30px; }
+  .column { flex: 1 1 0; gap: 30px; align-items: center; }
+
+  .icon { left: -35px; width: 70px; height: 70px; top: 50%; transform: translateY(-50%); }
+  .card { padding: 26px 26px 26px 80px; border-radius: 15px; }
+  .fixed-height { height: 220px; }
+  .card-title { font-size: 30px; }
+}
+
+/* ------------------------ XXL: >= 1400px (ultrawide) ------------------------ */
+@media (min-width: 1400px) {
+  .company-expects { max-width: 1400px; margin: 0px auto; }
+  .header h2 { font-size: 32px; }
+  .sub { font-size: 16px; max-width: 780px; margin-bottom: 32px; }
+
+  .columns { display: flex; gap: 70px; justify-content: center; padding: 0 24px; }
+  .column { gap: 34px; align-items: center; }
+
+  .icon { left: -40px; width: 72px; height: 72px; top: 50%; transform: translateY(-50%); }
+  .card { padding: 28px 30px 28px 92px; border-radius: 16px; }
+  .fixed-height { height: 220px; }
+  .card-title { font-size: 32px; }
+}
+
+/* Accessibility / minor tweaks */
+.card-title, .card-text { color: #222; }
+.sub, .card-text { color: #666; }
+

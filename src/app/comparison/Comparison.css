@@ -1,0 +1,394 @@
+/* ===============================
+   Comparison Section — cs-scoped
+================================ */
+
+.cs-comparison-section {
+  width: 92%;
+  max-width: 1184px;
+  margin: 30px auto;
+}
+
+.cs-title-30 {
+  font-size: 32px; /* ↑ emphasis */
+  font-weight: 700;
+  text-align: center;
+}
+
+.cs-hl-pill {
+  background: #aee86c;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+.cs-comparison-subtext {
+  font-size: 16px; /* ↑ readability */
+  color: #444;
+  text-align: center;
+  margin: 18px auto 28px;
+}
+
+/* ---------- Desktop table ---------- */
+
+.cs-comparison-table {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4%;
+}
+
+.cs-comparison-row {
+  display: flex;
+  align-items: center;
+  padding: 18px 14px;
+  background: #f7f7f7;
+  border-radius: 20px;
+  position: relative;
+}
+
+.cs-header-row {
+  background: #f1f1f1;
+  font-weight: 700;
+}
+
+.cs-highlight-row {
+  background: #aee86c;
+}
+
+
+
+.cs-comparison-cell {
+  flex: 1;
+  text-align: center;
+  font-size: 15px; /* ↑ emphasis */
+  padding: 8px 12px;
+  border-right: 2px solid black; 
+
+  border-right: none;
+  position: relative;
+}
+
+.cs-comparison-cell::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  bottom: -18px;
+  right: 0;
+  width: 2px;
+  background-color: #0000003D;
+}
+
+/* border right style - first row */
+.cs-fr-second::after{
+  top: -21px;
+  bottom: -20px;
+}
+
+.cs-fr-third::after{
+  top: -21px;
+  bottom: -20px;
+}
+
+.cs-fr-fourth::after{
+  top: -21px;
+  bottom: -20px;
+}
+
+.cs-fr-fifth::after{
+  top: -21px;
+  bottom: -20px;
+}
+
+.cs-fr-sixth::after{
+  top: -21px;
+  bottom: -20px;
+}
+
+.cs-border-none::after {
+  display: none;
+}
+
+
+/* border right style - second row */
+
+.cs-sr-first::after{
+  top: -39px;
+  bottom: -38px;
+}
+
+.cs-sr-third::after{
+  top: -30px;
+  bottom: -29px;
+}
+
+.cs-sr-fourth::after{
+  top: -30px;
+  bottom: -29px;
+}
+
+.cs-sr-fifth::after{
+  top: -30px;
+  bottom: -29px;
+}
+
+/* border right style - third row */
+.cs-tr-first::after{
+  top: -27px;
+  bottom: -29px;
+}
+
+.cs-tr-third::after{
+  top: -29px;
+  bottom: -29px;
+}
+
+.cs-tr-fourth::after{
+  top: -29px;
+  bottom: -29px;
+}
+
+
+
+
+.cs-border-none {
+  border-right: none;
+}
+
+.cs-first-col {
+  flex: 1.2;
+  text-align: left;
+  font-size: 18px;
+}
+
+.cs-bold {
+  font-weight: 700;
+}
+
+/* ---------- Mobile layout ---------- */
+
+.cs-mobile-only {
+  display: none;
+}
+
+.cs-mobile-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.cs-left-column {
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cs-left-cell {
+  padding: 14px 10px;
+  background: #f7f7f7;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.cs-header-left {
+  background: #f1f1f1;
+  font-weight: 700;
+}
+
+.cs-highlight-left {
+  background: #aee86c;
+}
+
+.cs-right-scroll-wrapper {
+  overflow-x: auto;
+  flex: 1;
+}
+
+.cs-right-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 640px;
+}
+
+.cs-right-row {
+  display: flex;
+  padding: 14px;
+  background: #f7f7f7;
+  border-radius: 20px;
+}
+
+.cs-right-cell {
+  flex: 0 0 140px;
+  text-align: center;
+  font-size: 14px;
+  border-right: 2px solid #c5c5c5;
+}
+
+.cs-right-cell:last-child {
+  border-right: none;
+}
+
+/* ---------- Responsive switch ---------- */
+
+@media (max-width: 767px) {
+  .cs-desktop-only { display: none; }
+  .cs-mobile-only { display: block; }
+
+  .cs-title-30 { font-size: 22px; }
+  .cs-comparison-subtext { font-size: 14px; }
+}
+
+
+
+
+
+
+/* =====================================================
+   MOBILE (≤767px) ALIGNMENT & PADDING NORMALIZATION
+   Fixes row misalignment without touching layout/content
+===================================================== */
+
+@media (max-width: 767px) {
+
+  /* Ensure left & right rows align vertically */
+  .cs-left-cell,
+  .cs-right-row {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Normalize vertical padding so rows sit on same baseline */
+  .cs-left-cell {
+    padding: 14px 12px;
+  }
+
+  .cs-right-row {
+    padding: 14px 12px;
+    width: 900px;
+  }
+
+  /* Header row alignment */
+  .cs-header-left,
+  .cs-right-row.cs-header-row {
+    min-height: 56px;
+  }
+
+  /* Highlight row alignment */
+  .cs-highlight-left,
+  .cs-right-row.cs-highlight-row {
+    min-height: 90px;
+  }
+
+  .cs-highlight-row {
+    background: #aee86c;
+  }
+
+  /* Bottom row alignment */
+  .cs-bottom-left,
+  .cs-right-row:not(.cs-header-row):not(.cs-highlight-row) {
+    min-height: 70px;
+  }
+
+  .cs-right-cell{
+    padding: 0 10px;
+
+    /* border style */
+    border-right: none;
+    position: relative;
+  }
+
+
+  /* right border style */
+  .cs-right-cell::after {
+    content: "";
+    position: absolute;
+    top: -14px;
+    bottom: -14px;
+    right: 0;
+    width: 2px;
+    background-color: #0000003D;
+  }
+  .cs-right-cell:last-child::after {
+    display: none;
+  }
+
+
+  /* border right style - first row */
+  .cs-mfr-first::after {
+    top: -17px;
+    bottom: -18px;
+  }
+
+  .cs-mfr-second::after {
+    top: -17px;
+    bottom: -18px;
+  }
+
+  .cs-mfr-third::after {
+    top: -17px;
+    bottom: -18px;
+  }
+
+  .cs-mfr-fourth::after {
+    top: -17px;
+    bottom: -18px;
+  }
+
+  /* border right style - second row */
+  .cs-msr-second::after {
+    top: -24px;
+    bottom: -25px;
+  }
+
+  /* border right style - third row */
+  .cs-mtr-second::after {
+    top: -24px;
+    bottom: -25px;
+  }
+
+  .cs-mtr-third::after {
+    top: -24px;
+    bottom: -25px;
+  }
+
+   /* Let the row size itself correctly */
+  .cs-right-row {
+    width: max-content;
+  }
+
+  /* Ensure inner container is wide enough for all columns */
+  .cs-right-inner {
+    min-width: calc(5 * 140px + 24px);
+  }
+
+  /* Give breathing room so last cell is fully visible */
+  .cs-right-scroll-wrapper {
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================
+   FORM ERROR MESSAGE
+   (matched with reference)
+========================= */
+
+.error-text {
+  color: red;
+  font-size: 12px;
+  margin-top: -6px;
+  font-family: Inter, sans-serif;
+}
+.text-input:has(+ .error-text) {
+  border-color: red;
+}

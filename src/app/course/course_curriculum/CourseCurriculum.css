@@ -1,0 +1,640 @@
+/* course_curriculum/CourseCurriculum.css */
+
+.curriculum-section-c {
+  width: 100%;
+  padding: 0px 40px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 2%;
+}
+
+.curriculum-title {
+  font-size: 30px;
+  font-weight: 600;
+  font-family: "Poppins";
+  margin-bottom: 15px;
+}
+
+.highlight {
+  background-color: #AEE86C;
+  padding: 0px 6px;
+  border-radius: 15px;
+  font-family: "poppins";
+}
+
+.curriculum-subtext {
+  color: #555;
+  font-size: 15px;
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.curriculum-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+/* Each column */
+.curriculum-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  position: relative;
+}
+
+/* Dot and line section */
+.dot-line {
+  position: absolute;
+  left: -30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.dot-line .right-dot {
+  left: auto;
+  right: 30px;
+}
+
+.outer-dot {
+  width: 14px;
+  height: 14px;
+  background-color: #AEE86C;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inner-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dotted-line {
+  width: 20px;
+  height: 90px;
+  border-left: 2px dotted #AEE86C;
+}
+
+/* Module Box */
+.module-box {
+  width: 575px;
+  min-height: 45px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-left:3px solid #AEE86C;
+  border-radius: 6px;
+  padding: 20px 15px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.module-box:hover {
+  border-color: #9bdb52;
+}
+
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.arrow {
+  transition: transform 0.3s ease;
+}
+
+.arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* Expanded content */
+.module-content {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #555;
+  animation: expand 0.3s ease-in-out;
+}
+
+@keyframes expand {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Download Button */
+.download-btn {
+  background-color: #5b3b1d;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.download-btn:hover {
+  background-color: #4a2f17;
+}
+
+.download-icon {
+  font-size: 16px;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* safety */
+.curriculum-section, .curriculum-section * { box-sizing: border-box; }
+
+/* base container constraint so large screens don't overflow */
+.curriculum-section { width: 100%; max-width: 1400px; margin-left: auto; margin-right: auto; }
+
+/* make columns responsive by letting columns control box width.
+   IMPORTANT: remove fixed pixel widths from module-box and allow it to be 100% inside column. */
+.module-box {
+  width: 100%;          /* full width of parent column */
+  max-width: 100%;      /* do not exceed parent */
+  box-sizing: border-box;
+}
+
+/* ensure timeline elements do not push content horizontally */
+.dot-line { box-sizing: border-box; }
+
+/* ---------- XXL: >= 1400px (ultrawide) ---------- */
+@media (min-width: 1400px) {
+  .curriculum-section { padding: 90px 160px; }
+  .curriculum-title { font-size: 34px; }
+  .curriculum-subtext { font-size: 16px; max-width: 1000px; }
+  .curriculum-container { gap: 120px; max-width: 1200px; margin: 0 auto; }
+  .dotted-line { height: 110px; }
+  .dot-line { left: -40px; }
+  .curriculum-column { flex: 1 1 0; }
+  .module-box { padding: 22px 20px; font-size: 15px; }
+}
+
+/* ---------- XL: 1200 - 1399.98px (large desktop) ---------- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .curriculum-section { padding: 80px 120px; }
+  .curriculum-title { font-size: 32px; }
+  .curriculum-subtext { font-size: 15px; max-width: 940px; }
+  .curriculum-container { gap: 100px; max-width: 1100px; margin: 0 auto; }
+  .dotted-line { height: 100px; }
+  .dot-line { left: -36px; }
+  .curriculum-column { flex: 1 1 0; }
+  .module-box { padding: 20px 16px; font-size: 15px; }
+}
+
+/* ---------- LG: 992 - 1199.98px (small laptop) ---------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .curriculum-section { padding: 70px 80px; }
+  .curriculum-title { font-size: 30px; }
+  .curriculum-subtext { font-size: 15px; max-width: 880px; }
+  .curriculum-container { gap: 80px; max-width: 980px; margin: 0 auto; }
+  .dotted-line { height: 95px; }
+  .dot-line { left: -34px; }
+  .curriculum-column { flex: 1 1 0; }
+  .module-box { padding: 18px 14px; font-size: 15px; }
+}
+
+/* ---------- MD: 768 - 991.98px (tablet) ---------- */
+/* Keep two-column layout, but let columns share available width equally */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .curriculum-section { padding: 50px 48px; }
+  .curriculum-title { font-size: 28px; }
+  .curriculum-subtext { font-size: 14px; max-width: 760px; }
+  .curriculum-container {
+    display: flex;
+    gap: 48px;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* columns each take half the available container width */
+  .curriculum-column { flex: 1 1 0; min-width: 0; }
+
+  /* timeline position (absolute inside column) */
+  .dot-line { left: 10px; top: 5px; position: absolute; }
+  .dot-line.right {  left: 10px; top: 5px; }
+
+  .dotted-line { height: 90px; }
+
+  .module-wrapper { position: relative; padding-left: 40px; } /* reserves space for dot */
+  .module-box { padding: 16px 14px; font-size: 14px; }
+}
+
+/* ---------- SM: 576 - 767.98px (large phones / small tablets) ---------- */
+/* Switch to stacked flow to keep readability and avoid overflow */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .curriculum-section { padding: 34px 28px; }
+  .curriculum-title { font-size: 22px; }
+  .curriculum-subtext { font-size: 13px; max-width: 680px; margin-bottom: 20px; }
+
+  .curriculum-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .curriculum-column { width: 100%; position: relative; }
+  .module-wrapper { display: flex; gap: 12px; align-items: flex-start; position: relative; }
+  .dot-line { position: relative; top: 20px; left: 0; margin-top: 6px; margin-left: 0; display: flex; flex-direction: column; align-items: center; }
+  .dotted-line { height: 56px; margin-top: 6px; }
+
+  .module-box {
+    width: 100%;
+    padding: 14px 12px;
+    border-left: 4px solid #AEE86C;
+    font-size: 14px;
+  }
+  .dot-line.right { order: 0; }
+}
+
+/* ---------- XS: <= 575.98px (mobile portrait) ---------- */
+@media (max-width: 575.98px) {
+  .curriculum-section-c{
+    margin-top: 7%;
+  }
+  .curriculum-section { padding: 28px 18px; }
+  .curriculum-title { font-size: 20px; margin-bottom: 10px; }
+  .curriculum-subtext { font-size: 13px; max-width: 100%; margin-bottom: 18px; }
+
+  .curriculum-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    max-width: 100%;
+  }
+
+  .module-box{
+    min-width: 200px;
+    margin-right: 20%;
+
+  }
+
+  .curriculum-column { width: 100%; position: relative;}
+
+  .module-wrapper { display: flex; gap: 10px; align-items: flex-start; position: relative; }
+  .dot-line { position: relative; left: 0; top: 20px; margin-top: 6px; margin-left: 0; display: flex; flex-direction: column; align-items: center; }
+
+  .outer-dot { width: 12px; height: 12px; }
+  .inner-dot { width: 5px; height: 5px; }
+
+  /* .dotted-line { display: none; }  */
+  .module-box {
+    width: 100%;
+    padding: 12px 12px;
+    border-left: 4px solid #AEE86C;
+    font-size: 13px;
+  }
+
+  .module-header { font-size: 14px; }
+  .module-content { font-size: 13px; line-height: 1.45; }
+}
+
+/* accessibility / touch enhancements */
+@media (max-width: 820px) {
+  .module-box { touch-action: manipulation; -webkit-tap-highlight-color: rgba(0,0,0,0.05); }
+  .module-header { min-height: 40px; display:flex; align-items:center; gap:8px; }
+  .arrow { font-size: 16px; }
+}
+
+/* final safety: prevent horizontal overflow anywhere */
+.curriculum-section { overflow-x: hidden; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* timeline - animated dotted segment (replace previous .dotted-line block) */
+.module-wrapper {
+  position: relative; /* ensure dot-line absolute positioning aligns */
+  padding-left: 48px; /* reserve horizontal space for the dot */
+}
+
+/* dot and line */
+.dot-line {
+  position: absolute;
+  left: 0;
+  top: 18px; /* tweak to align the dot to module-box header */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none; /* don't block clicks on module box */
+}
+
+/* right-column override (if you position dots on right) */
+.dot-line.right {
+  left: auto;
+  right: 0;
+}
+
+/* outer / inner dot sizes (keep consistent) */
+.outer-dot {
+  width: 14px;
+  height: 14px;
+  background-color: #AEE86C;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto; /* allow if you want dot clickable later */
+}
+
+.inner-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+/* animated dotted segment */
+.dotted-line {
+  width: 2px;
+  height: 85px; /* default closed height */
+  border-left: 2px dotted #AEE86C;
+  transition: height 320ms cubic-bezier(.2,.9,.2,1);
+  box-sizing: content-box;
+  will-change: height;
+  margin-top: 4px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ensure mobile still shows the timeline but reduced */
+@media (max-width: 575.98px) {
+  .module-wrapper { padding-left: 40px; }
+  .dot-line { top: 20px; left: 8px; }
+  .outer-dot { width: 12px; height: 12px; }
+  .inner-dot { width: 5px; height: 5px; }
+  .dotted-line { height: 56px; }
+}
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 575.98px) {
+  .curriculum-section { padding: 28px 18px; }
+  .curriculum-title { font-size: 20px; margin-bottom: 10px; }
+  .curriculum-subtext { font-size: 13px; max-width: 100%; margin-bottom: 18px; }
+
+  .curriculum-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    max-width: 100%;
+  }
+
+  /* FIXED */
+  .module-wrapper { 
+    padding-left: 0; 
+  }
+
+  /* FIXED */
+  .module-box {
+    width: 100%;
+    margin: 0;                      /* remove right-shift */
+    padding: 12px 12px;
+    border-left: 4px solid #AEE86C;
+    font-size: 13px;
+  }
+
+  .dot-line { 
+    position: relative; 
+    left: 0; 
+    margin-bottom: 6px;
+  }
+
+  .outer-dot { width: 12px; height: 12px; }
+  .inner-dot { width: 5px; height: 5px; }
+}
+
+
+
+
+
+
+
+
+
+
+/* Let container expand naturally */
+.curriculum-container {
+  width: 100%;
+  max-width: 1600px;        /* allows wider boxes on ultrawide */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Allow columns to grow equally */
+.curriculum-column {
+  flex: 1 1 0;
+  min-width: 0;             /* critical for flexbox expansion */
+}
+
+/* Module box fills column fully */
+.module-box {
+  width: 100%;
+  max-width: none;          /* remove any hidden caps */
+}
+
+/* Large desktop & ultrawide refinement */
+@media (min-width: 1400px) {
+  .curriculum-container {
+    max-width: 1700px;      /* matches image proportions */
+    gap: 100px;             /* slightly reduced to gain width */
+  }
+}
+
+/* Laptop */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .curriculum-container {
+    max-width: 1400px;
+    gap: 80px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .curriculum-container {
+    max-width: 100%;
+    gap: 48px;
+  }
+}
+
+/* =========================
+   Mobile fix — center entire module unit at ~375px
+========================= */
+@media (max-width: 400px) {
+  .module-wrapper {
+    justify-content: center;
+  }
+}
+
+
+
+
+
+
+
+
+@media (max-width: 575.98px) {
+
+  /* Module wrapper becomes positioning context */
+  .module-wrapper {
+    position: relative;
+    padding-left: 36px; /* space for dot + line */
+  }
+
+  /* Timeline container */
+  .dot-line {
+    position: absolute;
+    left: 10px;
+    top: 16px;
+    align-items: center;
+  }
+
+  /* KEEP the line visible but REMOVE it from layout flow */
+  .dotted-line {
+    position: absolute;
+    top: 10px;
+    height: 100%;
+    min-height: 100%;
+    border-left: 2px dotted #AEE86C;
+  }
+
+  /* Tight vertical rhythm */
+  .curriculum-column {
+    gap: 8px;
+  }
+
+  .curriculum-container {
+    gap: 12px;
+  }
+
+  .module-content {
+    margin-top: 6px;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* DOTTED LINE CONTINOUS */
+@media (max-width: 767.98px) {
+  .module-wrapper .dotted-line {
+    display: none !important;
+  }
+}
+
+
+@media (max-width: 767.98px) {
+
+  /* Column becomes positioning context */
+  .curriculum-column {
+    position: relative;
+  }
+
+  /* Continuous vertical line (scales with width) */
+  .curriculum-column::after {
+    content: "";
+    position: absolute;
+    left: 18px;                /* NOT %, fixed to dot center */
+    top: 0;
+    bottom: 0;
+    border-left: 2px dotted #AEE86C;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Dot container aligns to the same x-axis */
+  .dot-line {
+    position: absolute;
+    left: 11px;                /* centers dot on line */
+    top: 16px;
+    z-index: 2;                /* dot ABOVE line */
+  }
+
+  /* Right column uses SAME alignment on mobile */
+  .dot-line.right-dot {
+    left: 11px;
+    right: auto;
+  }
+
+  /* Push content so it doesn’t overlap timeline */
+  .module-wrapper {
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 400px){
+
+  .dot-line{
+    left: 13px;
+    top: 20px; 
+  }
+}

@@ -1,0 +1,510 @@
+/* course.css - clean styles for SVG hero + badges */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+:root{
+  --g1: #d8fca8;
+  --g2: #60c442;
+  --maroon: #4a1410;
+  --muted: #445;
+}
+
+*{box-sizing:border-box}
+body{font-family:'Poppins',system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0}
+
+
+
+
+
+
+
+
+
+
+/* HERO SECTION CSS */
+.hero{
+  background: linear-gradient(90deg,rgba(174, 232, 108, 1) 10%, rgba(105, 178, 21, 0.98) 100%);
+  color:#081012;
+  padding-top:24px;
+}
+
+
+.container{
+  z-index: 999;
+  position: fixed;
+  width: 100%;
+  background-color: white;
+}
+/* layout */
+.hero-inner{
+            padding: 0px 40px 25px 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            justify-content: space-evenly;
+
+          }
+
+
+.eyebrow{color:rgba(255,255,255,0.95);font-weight:600;letter-spacing:1px;margin-bottom:12px;opacity:0.95}
+
+.hero-sub{color:rgba(6,10,8,0.6);max-width:640px;margin-bottom:18px;font-size:15px}
+.hero-cta{display:flex;gap:14px;margin-bottom:20px}
+.btn{padding:12px 26px;border-radius:10px;cursor:pointer}
+.btn.enroll{background:var(--maroon);color:#fff;border:none;width: 200px;font-size: 18px;}
+.btn.outline{background:transparent;color:#07111a;border:2px solid rgba(73, 13, 6, 1)}
+
+/* right: svg frame */
+.hero-right{flex:0 0 460px;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-svg-frame{position:relative;width:380px;height:380px;display:flex;align-items:center;justify-content:center}
+.hero-person{
+  height: 618px;
+  width: 589px;
+}
+/* dotted circle (SVG absolute) */
+.dotted-circle{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+
+/* hero svg person */
+.hero-svg{position:relative;width:320px;height:320px;z-index:2}
+
+/* badges */
+.badge{
+  position:absolute;
+  z-index:4;
+  background:#fff;
+  padding:10px 14px;
+  border-radius:12px;
+  box-shadow:0 16px 28px rgba(0,0,0,0.12);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  min-width:100px;
+  font-weight:700;
+  color:#07111a;
+}
+.badge .badge-sub{font-size:11px;font-weight:600;color:#666;margin-top:4px}
+
+/* positions - tweak if needed */
+.badge-price{top:18px;right:70px;min-width:120px}
+.badge-no-online{top:28px;right:-12px;min-width:100px}
+.badge-placement{bottom:98px;left:28px;min-width:120px}
+.badge-duration{bottom:34px;right:52px;min-width:110px}
+.badge-free{bottom:-12px;left:56px;padding:8px 18px;border-radius:24px;font-size:14px}
+
+/* stats bar */
+.stats-bar{margin-top:36px}
+.stats{
+    display: flex;
+    background: var(--maroon);
+    color: #fff;
+    border-radius: 20px;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+    width: 1000px;
+    z-index: 10;
+
+    position: absolute;
+    transform: translate(45%, -70%);
+  }
+    .stat-card{
+        display: flex;
+        margin: 20px; 
+    }
+    .stat-icon{
+     font-size: 51.25984191894531px;  
+    }
+
+/* .stat-card{flex:1;background:var(--maroon);color:#fff;padding:18px;border-radius:10px;display:flex;flex-direction:column;align-items:center} */
+.stat-num{font-weight:800;font-size:20px;margin: 0px;}
+.stat-sub{font-size: 8.79px;;opacity: 0.95 ;margin:0px;margin: 0px;}
+.stat-line{
+    height: 55px;
+    background-color:#fff;
+    width: 3px;
+}
+.stat-card:nth-child(4) .stat-line {
+  display: none;
+}
+
+.stat-flex{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: start;
+    flex-direction: column;
+}
+.rating-soc{
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.social-icon{
+  height: 30px;
+  width: 30px;
+}
+.rating-social{
+  display: flex;
+
+  flex-direction: column;
+}
+.rating-social p{
+  margin: 0px;
+  font-size: 8px;
+}
+.ratings-list{
+  display: flex;
+  gap: 15px ;
+  align-items: center;
+}
+.fastarted-1{
+  color: rgba(234, 162, 44, 1);
+}
+/* responsive */
+@media (max-width: 1024px){
+  .hero-inner{flex-direction:column;align-items:flex-start;gap:20px;min-height:auto}
+  .hero-right{order:2;width:100%;justify-content:flex-end}
+  .hero-left{order:1;width:100%}
+  .hero-svg-frame{width:320px;height:320px}
+  .hero-svg{width:260px;height:260px}
+}
+@media (max-width:640px){
+  .hero-svg{width:220px;height:220px}
+  .stats{flex-direction:column}
+}
+/* --------------------- */
+:root {
+  --accent-green: #AEE86C;
+  --accent-green-2: #c2f04b; /* optional brighter */
+  --card-bg: #0f1720; /* dark background under overlay */
+}
+
+
+
+
+
+
+
+
+
+/* project section css */
+/* Section */
+.project-section {
+  text-align: center;
+  font-family: Poppins;
+  color: #111827;
+  margin: 60px 0px;
+}
+
+/* Heading */
+.project-heading {
+  font-size: 30px;
+  margin: 50px 0px 0px;
+}
+.highlight {
+  background: rgba(174, 232, 108, 1);
+  border-radius: 95px;
+}
+
+/* Sub */
+.project-sub {
+  max-width: 900px;
+  margin: 12px auto 40px;
+  font-size: 14px;
+  line-height: 1.6;
+  font-weight: 400px;
+  font: inter;
+}
+
+/* Grid: 4 columns desktop, responsive */
+.project-grid {
+  grid-template-columns: repeat(4, 1fr);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  justify-items: center;
+  align-items: center;
+}
+
+/* Card */
+.project-card {
+  width: 100%;
+  height: 150px;
+    width: 300px;
+  flex-wrap: wrap;
+  margin: 18px 0px;
+  position: relative;
+  text-align: center;
+}
+
+/* green corner shapes behind image */
+.project-card .corner {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: var(--accent-green);
+  border-radius: 14px;
+  z-index: 1;
+  box-shadow: 0 6px 0 rgba(0,0,0,0.06);
+   background-color: #69B215;
+}
+.project-card .left-corner {
+  left: -15px;
+  top: -15px;
+  transform: rotate(0deg);
+}
+.project-card .right-corner {
+  right: -15px;
+  bottom: -30px; /* slightly lower to match image vertical center */
+  transform: rotate(0deg);
+}
+
+/* Image wrap: creates main rounded frame with green outline */
+.project-img-wrap {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+/* To show subtle green border along certain edges, use pseudo-element */
+.project-img-wrap::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: -6px;
+  bottom: -6px;
+  width: 36px;
+  height: 36px;
+  background: var(--accent-green);
+  border-radius: 12px;
+  z-index: 0;
+}
+
+/* Actual image */
+.project-img {
+  display: block;
+  width: 100%;
+  height: -webkit-fill-available;
+  object-fit: cover;
+  background: var(--card-bg);
+  z-index: 2;
+  position: relative;
+}
+
+/* overlay that shows play icon and text */
+.img-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+  color: #fff;
+}
+
+/* play icon style */
+.play-icon {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+/* overlay text */
+.overlay-text {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.1px;
+}
+
+/* Title & tech below */
+.proj-title {
+  margin: 16px 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+.proj-tech {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+/* View all button */
+.view-btn {
+  background: #4b1e18;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 75px 0px 0px 0px; 
+}
+.view-btn:hover { opacity: 0.95; }
+
+
+
+
+/* Safety base */
+.project-section .project-grid img { max-width:100%; display:block; }
+
+/* ------------------ XS: <= 575.98px (mobile portrait) ------------------ */
+/* Stack cards in single column, make images taller for visual weight */
+@media (max-width: 575.98px) {
+  .project-grid {
+    display: grid;                     /* override flex to grid for predictable columns */
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 0 12px;
+    justify-items: center;
+  }
+
+  .project-card {
+    width: 90%;
+    max-width: 520px;
+    margin: 0;
+    height: auto;                      /* allow content to grow */
+  }
+
+
+  .project-img-wrap::after { right: -6px; bottom: -6px; width: 28px; height: 28px; }
+
+  .project-card .left-corner { left: -12px; top: -12px; width: 72px; height: 72px; }
+  .project-card .right-corner { right: -10px; bottom: 52px; width: 72px; height: 72px; }
+
+  .proj-title { font-size: 16px; margin-top: 10px; }
+  .proj-tech { font-size: 13px; }
+}
+
+/* ------------------ SM: 576px - 767.98px (large phones / small landscape) ------------------ */
+/* Still stacked but a bit wider images and gaps */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 14px;
+    justify-items: center;
+  }
+
+  .project-card {
+    width: 90%;
+    height: auto;
+    margin: 0;
+  }
+
+  .project-img { height: 300px; }
+  .project-img-wrap::after { right: -6px; bottom: -6px; width: 30px; height: 30px; }
+
+  .project-card .left-corner { left: -14px; top: -14px; }
+  .project-card .right-corner { right: -15px; bottom: 55px; }
+
+  .proj-title { font-size: 17px; }
+  .proj-tech { font-size: 13px; }
+}
+
+/* ------------------ MD: 768px - 991.98px (TABLET) ------------------ */
+/* 3 cards per row */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    padding: 0 18px;
+    justify-items: center;
+    align-items: start;
+  }
+
+  .project-card {
+    width: 100%;
+    max-width: 350px;   /* constrain card width for consistent rows */
+    height: auto;
+    margin: 0;
+  }
+
+  .project-card .left-corner { left: -10px; top: -10px; width: 80px; height: 80px; }
+  .project-card .right-corner { right: -10px; bottom: 60px; width: 80px; height: 80px; }
+
+  .proj-title { font-size: 17px; }
+  .proj-tech { font-size: 13px; }
+}
+
+/* ------------------ LG: 992px - 1199.98px (SMALL LAPTOP) ------------------ */
+/* 4 cards per row (desktop-like) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+    padding: 0 20px;
+    justify-items: center;
+    align-items: start;
+  }
+
+  .project-card {
+    width: 100%;
+    max-width: 250px;
+    height: 150px; /* preserve your original desktop card height */
+    margin: 0;
+  }
+
+  .project-card .left-corner { left: -10px; top: -10px; width: 100px; height: 100px; }
+  .project-card .right-corner { right: -10px; bottom: -4px; width: 100px; height: 100px; }
+
+
+  .project-img { height: 140px; object-fit: cover; }
+  .project-img-wrap::after { right: -6px; bottom: -6px; width: 36px; height: 36px; }
+
+  .proj-title { font-size: 18px; }
+  .proj-tech { font-size: 13px; }
+}
+
+/* ------------------ XL: 1200px - 1399.98px (LARGER DESKTOP) ------------------ */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 0 28px;
+    justify-items: center;
+    align-items: start;
+    max-width: 1200px;
+  }
+
+  .project-card { max-width: 280px; height: 170px; }
+  .project-img { height: 170px; }
+
+  .project-card .left-corner { left: -18px; top: -18px; width: 100px; height: 100px; }
+  .project-card .right-corner { right: -18px; bottom: -30px; width: 100px; height: 100px; }
+
+  .proj-title { font-size: 18px; }
+  .proj-tech { font-size: 13px; }
+}
+
+/* ------------------ XXL: >= 1400px (ULTRAWIDE) ------------------ */
+@media (min-width: 1400px) {
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px;
+    padding: 0 36px;
+    justify-items: center;
+    align-items: start;
+  }
+
+  .project-card { max-width: 400px; height: 200px; }
+  .project-img { height: 200px; }
+
+  .project-card .left-corner { left: -10px; top: -14px; width: 108px; height: 108px; }
+  .project-card .right-corner { right: -10px; bottom: -14px; width: 108px; height: 108px; }
+
+  .proj-title { font-size: 18px; }
+  .proj-tech { font-size: 13px; }
+}
+
+/* keep decorative elements crisp */
+.project-card .corner,
+.project-img-wrap::after,
+.img-overlay { transform: translateZ(0); }

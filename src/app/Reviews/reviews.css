@@ -1,0 +1,347 @@
+:root{
+  --green1: #AEE86C;
+  --green2: #69B215;
+  --reviews-gap: 22px; 
+}
+
+/* root font */
+.tp-root { font-family: 'Poppins', 'Inter', Arial, sans-serif; color: #222;
+   }
+
+/* HERO / TESTIMONIALS */
+.tp-hero { 
+  position: relative; 
+  overflow: hidden;
+  background-image: url("../../assets/ReviewsImgs/Student-review.svg");
+  background-size: cover;
+ }
+.tp-hero-inner {
+  padding: 75px 20px 35px;
+  text-align: center;
+}
+
+/* title+sub */
+.tp-title { color: white; font-weight: 600; letter-spacing: 1px; font-size: 30px; margin: 0px 0px 15px 0px; }
+.tp-sub { color: rgba(255,255,255,0.95); max-width: 950px; margin: 12px auto 70px; font-size: 15px;font-weight: 400; line-height: 1.6;
+}
+
+/* CARDS GRID */
+.tp-cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px;
+  margin: 20px auto 0;
+  align-items: start;
+  padding: 0 40px;    
+}
+
+/* single testimonial card */
+.tp-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 26px 20px 18px;
+  box-shadow: 0 10px 20px rgba(11,36,80,0.08);
+  position: relative;
+  min-height: 150px;
+  min-width: 350px;
+  text-align: left;
+  overflow: visible;
+}
+
+/* gradient small circular behind avatar (user requested #AEE86C -> #69B215) */
+.tp-avatar-bg {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  position: absolute;
+  left: 14px;
+  top: -36px;
+  background: linear-gradient(180deg, var(--green1), var(--green2));
+  filter: drop-shadow(0 6px 12px rgba(11,36,80,0.06));
+  z-index: 1;
+}
+
+/* avatar image overlapping */
+.tp-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  position: absolute;
+  left: 18px;
+  top: -32px;
+  border: 4px solid #fff;
+  z-index: 2;
+  object-fit: cover;
+}
+
+/* rating row (right side) */
+.tp-rating {
+  display:flex;
+  justify-content: flex-end;
+  gap: 8px;
+  align-items:center;
+  transform: translate(-10px ,-10px);
+}
+.fastarted{
+  color: #FFD700;
+}
+.google-icon{
+  height:30px;
+  width:30px;
+}
+
+/* star images (use imported images) */
+.tp-stars { display:flex; gap:6px; align-items:center; }
+.tp-star-img { width: 14px; height: 14px; display:block; object-fit:contain; }
+
+/* small google icon */
+.tp-google { width:18px; height:18px; display:block; }
+
+/* text and author */
+.tp-text {
+  box-sizing: border-box;
+  font-size: 14px;
+  color: #222;
+  line-height: 1.5;
+  padding: 8px 6px;
+  height: 150px;
+  width: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+  white-space: normal;
+  word-break: break-word;
+
+  scrollbar-width: none; /* Firefox: hide scrollbar */
+}
+
+/* Firefox: show scrollbar on hover */
+.tp-text:hover {
+  scrollbar-width: thin;
+  scrollbar-color: #8b2b2b transparent;
+}
+
+/* Chrome / Edge / Safari */
+.tp-text::-webkit-scrollbar {
+  width: 8px;
+  background: transparent; /* hidden by default */
+}
+
+.tp-text::-webkit-scrollbar-thumb {
+  background: transparent; /* hidden */
+}
+
+.tp-text:hover::-webkit-scrollbar-thumb {
+  background: #8b2b2b; /* visible on hover */
+  border-radius: 8px;
+}
+
+.tp-text:hover::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tp-author { margin-top: 1px; font-size: 13px; color: #5a6268; font-style: italic; margin-left: 6px; text-align: right; }
+.tp-author span { font-style: normal; }
+
+/* dots below */
+.tp-dots { margin-top: 22px; display:flex; justify-content:center; gap:8px; }
+.tp-dot-large { width: 42px; height: 14px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.85); }
+.tp-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.95); }
+
+/* faint decorative SVG position */
+.tp-deco { position:absolute; left:40px; top:40px; width:200px; height:200px; opacity:0.08; pointer-events:none; }
+
+
+
+
+/* marquee keyframes left-to-right loop */
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } 
+}
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Responsive rules */
+@media (max-width: 1180px) {
+  .tp-cards { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 820px) {
+  .tp-cards { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .tp-title { font-size: 26px; }
+}
+@media (max-width: 520px) {
+  .tp-cards { grid-template-columns: 1fr; }
+  .tp-avatar { left: 14px; }
+  .tp-avatar-bg { left: 10px; }
+}
+.track { display:flex; gap:22px; transition: transform 0.9s cubic-bezier(.22,.9,.36,1); will-change: transform; }
+.position-icon{
+    height: 60px;
+  width: 60px;
+  position: absolute;
+  opacity: 20%;
+  right: 255px;
+  bottom: 20px;
+  transform: rotateZ(45deg);
+}
+.position-icon-1{
+  height: 60px;
+  width: 60px;
+  position: absolute;
+  opacity: 20%;
+  justify-content: space-between;
+  top: 10px;
+  left: 100px;
+  font-size: 200px;
+  transform: rotateX(-45%);
+}
+.position-icon-2{
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  opacity: 20%;
+  right: 55px;
+  top: 100px;;
+  transform: rotateZ(45deg);
+}
+.position-icon-3{
+  height: 200px;
+  width: 200px;
+  position: absolute;
+  opacity: 20%;
+  right: 655px;
+  top: 100px;
+  transform: rotateZ(45deg);
+}
+.indicators { 
+  display:flex; 
+  justify-content:center; 
+  gap:14px; margin-top:14px; 
+}
+.indicator { 
+  width:12px; 
+  height:12px; 
+  border-radius:50%; 
+  background-color: rgb(145, 199, 87);
+  border: 4px solid white;
+  padding: 5px;
+  position:relative; 
+  overflow:hidden; 
+  cursor:pointer; 
+}
+.indicator.active {
+   width:60px; 
+   border-radius:999px; 
+   background-color: rgb(145, 199, 87);
+  }
+.indicator.active::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border: 4px solid transparent;
+  background-color: white;
+
+  border: 4px solid rgb(145, 199, 87);
+  transform:scaleX(0);
+  transform-origin:left;
+  animation: grow 2500ms linear forwards;
+}
+@keyframes grow { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+
+
+
+
+
+
+
+
+
+
+/* Keep the same gap as your .track */
+:root { --reviews-gap: 22px; }
+
+/* ----- XS: <= 575.98px (mobile) ----- */
+/* show one card (nearly full width) */
+@media (max-width: 575.98px) {
+  .tp-hero-inner { padding: 32px 12px 18px; }
+  .track { gap: var(--reviews-gap); padding: 8px; }
+  .tp-card {
+    min-width: 92% !important;
+    max-width: 92% !important;
+    height: auto;
+    padding: 14px;
+  }
+  .tp-text { height: 140px; }
+  .tp-hero {
+    margin-top: 15%;
+  }
+}
+
+/* ----- SM: 576px - 767.98px (large phones) ----- */
+/* still one card, slightly wider */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .tp-hero-inner { padding: 36px 14px 20px; }
+  .track { gap: var(--reviews-gap); padding: 10px; }
+  .tp-card {
+    min-width: 86% !important;
+    max-width: 86% !important;
+    height: auto;
+    padding: 16px;
+  }
+  .tp-text { height: 150px; }
+}
+
+/* ----- MD: 768px - 991.98px (TABLET) ----- */
+/* EXACTLY 3 cards visible in viewport */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .tp-hero-inner { padding: 44px 18px 24px; }
+  .viewport { max-width: 100%; padding: 0 12px; }
+  .tp-card {
+    min-width: calc((100% - (var(--reviews-gap) * 2)) / 3) !important;
+    max-width: calc((100% - (var(--reviews-gap) * 2)) / 3) !important;
+    height: auto;
+    padding: 18px;
+  }
+  .track { gap: var(--reviews-gap); padding: 12px; }
+  .tp-text { height: 160px; }
+}
+
+/* ----- LG: 992px - 1199.98px (desktop/laptop) ----- */
+/* preserve your desktop feel (fixed-ish card widths) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .viewport { max-width: 1100px; padding: 0 20px; }
+  .track { gap: var(--reviews-gap); padding: 12px; }
+  .tp-card {
+    min-width: 340px;
+    max-width: 340px;
+    height: auto;
+    padding: 18px;
+  }
+  .tp-text { height: 170px; }
+}
+
+/* ----- XL: 1200px - 1399.98px ----- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .viewport { max-width: 1200px; padding: 0 24px; }
+  .tp-card { min-width: 360px; max-width: 360px; height: auto; padding: 18px; }
+  .track { gap: var(--reviews-gap); padding: 14px; }
+  .tp-text { height: 180px; }
+}
+
+/* ----- XXL: >= 1400px ----- */
+@media (min-width: 1400px) {
+  .viewport { max-width: 1400px; padding: 0 28px; }
+  .tp-card { min-width: 400px; max-width: 400px; height: auto; padding: 18px; }
+  .track { gap: var(--reviews-gap); padding: 16px; }
+  .tp-text { height: 190px; }
+  .tp-hero {
+    margin-top: 6%;
+  }
+}

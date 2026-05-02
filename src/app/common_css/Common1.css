@@ -1,0 +1,168 @@
+/* =======================================
+   GLOBAL SECTION SPACING (RESPONSIVE)
+======================================= */
+
+.sec-mb-60 { margin-bottom: 60px !important; }
+
+/* xs */
+@media (max-width: 575.98px) {
+  .sec-mb-60 { margin-bottom: 40px !important; }
+}
+
+/* sm */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .sec-mb-60 { margin-bottom: 50px !important; }
+}
+
+/* md */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .sec-mb-60 { margin-bottom: 60px !important; }
+}
+
+/* lg */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .sec-mb-60 { margin-bottom: 70px !important; }
+}
+
+/* xl */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .sec-mb-60 { margin-bottom: 80px !important; }
+}
+
+/* xxl */
+@media (min-width: 1400px) {
+  .sec-mb-60 { margin-bottom: 90px !important; }
+}
+
+
+
+/* =======================================
+   GLOBAL TITLES (RESPONSIVE)
+======================================= */
+
+.title-30 {
+  font-size: 34px !important;
+  margin-bottom: 15px !important;
+  line-height: 1.25;
+  font-weight: 700;
+  color: black;
+}
+
+/* xs */
+@media (max-width: 575.98px) {
+  .title-30 { font-size: 22px !important; margin-bottom: 12px !important; }
+}
+
+/* sm */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .title-30 { font-size: 24px !important; margin-bottom: 14px !important; }
+}
+
+/* md */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .title-30 { font-size: 26px !important; }
+}
+
+/* lg */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .title-30 { font-size: 28px !important; }
+}
+
+/* xl */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .title-30 { font-size: 30px !important; }
+}
+
+/* xxl */
+@media (min-width: 1400px) {
+  .title-30 { font-size: 32px !important; }
+}
+
+
+
+/* =======================================
+   GLOBAL PARAGRAPH TEXT (RESPONSIVE)
+======================================= */
+
+.text-15 {
+  font-size: 15px !important;
+  margin-bottom: 15px !important;
+  line-height: 1.5;
+}
+
+/* xs */
+@media (max-width: 575.98px) {
+  .text-15 { font-size: 13px !important; margin-bottom: 12px !important; }
+}
+
+/* sm */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .text-15 { font-size: 14px !important; }
+}
+
+/* md */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .text-15 { font-size: 15px !important; }
+}
+
+/* lg */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .text-15 { font-size: 16px !important; }
+}
+
+/* xl */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .text-15 { font-size: 17px !important; }
+}
+
+/* xxl */
+@media (min-width: 1400px) {
+  .text-15 { font-size: 18px !important; }
+}
+
+
+
+/* =======================================
+   GLOBAL HIGHLIGHT PILL (RESPONSIVE)
+======================================= */
+
+.hl-pill {
+  background-color: #AEE86C !important;
+  color: black !important;
+  padding: 6px 10px !important;
+  border-radius: 999px !important;
+  margin: 0 8px !important;
+  font-weight: 700 !important;
+  display: inline-block;
+  font-size: 15px !important;
+}
+
+/* xs */
+@media (max-width: 575.98px) {
+  .hl-pill { font-size: 20px !important; padding: 4px 8px !important; }
+}
+
+/* sm */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .hl-pill { font-size: 22px !important; padding: 5px 9px !important; }
+}
+
+/* md */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hl-pill { font-size: 24px !important; padding: 6px 10px !important; }
+}
+
+/* lg */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hl-pill { font-size: 26px !important; padding: 7px 12px !important; }
+}
+
+/* xl */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .hl-pill { font-size: 28px !important; padding: 7px 14px !important; }
+}
+
+/* xxl */
+@media (min-width: 1400px) {
+  .hl-pill { font-size: 30px !important; padding: 8px 16px !important; }
+}

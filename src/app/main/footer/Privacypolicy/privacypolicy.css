@@ -1,0 +1,104 @@
+:root {
+  --color-text: #0b0b0b;
+  --color-muted: #4d4d4d;
+  --color-hero: rgba(174, 232, 108, 0.4);
+  --divider: #e5e5e5;
+
+  /* Fluid padding formula: min(max(20px, 5vw), 80px) */
+  --fluid-pad: min(max(20px, 5vw), 80px);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* -------------------------
+   GLOBAL
+-------------------------- */
+.privacy-section,
+.privacy-sect {
+  width: 100%;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  text-align: left;
+  padding-left: var(--fluid-pad);
+  padding-right: var(--fluid-pad);
+  box-sizing: border-box;
+}
+
+/* -------------------------
+   HERO SECTION
+-------------------------- */
+.privacy-section {
+  padding-top: 60px;
+  padding-bottom: 40px;
+  background: var(--color-hero);
+}
+
+.privacy-section h2 {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.privacy-section p {
+  color: black;
+  margin-bottom: 10px;
+}
+
+.privacy-section .meta {
+  margin: 0 0 12px 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.privacy-section .intro {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* -------------------------
+   MAIN CONTENT
+-------------------------- */
+.privacy-sect {
+  background: #fff;
+  padding-top: 20px;
+  padding-bottom: 40px;
+}
+
+.privacy-sect-1 {
+  width: 100%;
+  border-top: 1px solid var(--divider);
+  padding-top: 30px;
+}
+
+.privacy-sect-1-para{
+  color: black;
+  text-align: left;
+  width: 100%;
+}
+
+.privacy-sect-1:first-of-type {
+  border-top: none;
+  padding-top: 10px;
+}
+
+.privacy-sect-1-heading {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.privacy-sect-1-para {
+  margin: 0 0 28px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* -------------------------
+   RESPONSIVE
+-------------------------- */
+@media (max-width: 480px) {
+  .privacy-section h2 { font-size: 22px; }
+  .privacy-sect-1-heading { font-size: 17px; }
+  .privacy-sect-1-para { font-size: 14px; line-height: 1.5; }
+}

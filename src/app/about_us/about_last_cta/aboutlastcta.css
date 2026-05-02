@@ -1,0 +1,301 @@
+:root{
+  --green-bg: #9BDB52;
+  --card-bg: #fff;
+  --dark-text: #0b0b0b;
+}
+
+/* Reset some defaults for the component only */
+.about-last-cta { 
+  position: relative;
+  background: var(--green-bg);
+  padding: 48px 24px; /* space around the section */
+  height: 35vh;
+}
+
+/* Decorative side images (small elements repeated visually inside the PNG) */
+.side-decor{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 150px; /* adjust to match your PNG scale */
+}
+.side-decor.left{ left: 12px; }
+.side-decor.right{ right: 12px; transform: translateY(-50%) scaleX(-1); }
+
+/* container that holds left (text) and right (form) */
+.cta-inner{
+  max-width: 1100px; 
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  position: relative; /* for the divider */
+}
+
+/* left side - text */
+.cta-left{
+  flex: 1 1 50%;
+  padding: 24px;
+}
+
+.cta-left-a p{
+  color: black;
+}
+
+.cta-title{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  margin: 0 0 10px 0;
+  color: var(--dark-text);
+  text-align: center; /* centered text as in screenshot */
+}
+
+.cta-desc{
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 520px;
+  margin: 0 auto; /* keep paragraph centered under heading */
+  text-align: center;
+}
+
+/* dashed divider in the center */
+.divider{
+  width: 2px;
+  height: 160px; /* adjust height if needed */
+  display: block;
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
+}
+
+/* right side - form */
+.cta-right{
+  flex: 0 0 320px; /* fixed width card similar to screenshot */
+  display: flex;
+  justify-content: center;
+}
+
+.contact-card{
+  width: 100%;
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.card-title{
+  text-align: center;
+  margin: 0 0 14px 0;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.contact-form{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form input{
+  height: 30px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(0,0,0,0.12);
+  outline: none;
+  font-size: 13px;
+  background-color: white;
+}
+
+.enroll-btn{
+  margin-top: 6px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #4b9b2b; /* darker green button to match screenshot */
+  color: white;
+}
+
+/* accessibility - visually hidden label */
+.sr-only{
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 880px){
+  .cta-inner{ flex-direction: column; gap: 22px; }
+  .divider{ display: none; }
+  .cta-left{ padding: 6px; }
+  .cta-title{ font-size: 22px; }
+  .cta-right{ width: 100%; }
+  .side-decor{ display: none; }
+}
+
+
+
+
+
+/* small base tweak to improve layout on most screens */
+.about-last-cta {
+  /* allow section height to be content-driven on small screens */
+  min-height: 260px;
+  height: auto;
+  padding: 40px 20px;
+}
+
+/* ensure inner container behaves well on narrow screens */
+.cta-inner {
+  width: 96%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+/* divider default style (thin dashed effect) */
+.divider {
+  width: 2px;
+  background-image: linear-gradient(to bottom, rgba(0,0,0,0.16) 20%, rgba(0,0,0,0) 0%);
+  background-size: 2px 12px;
+  background-repeat: repeat-y;
+  height: 220px;
+}
+
+/* card & form basics (ensure they shrink gracefully) */
+.cta-right { flex: 0 0 320px; min-width: 260px; }
+.contact-card { width: 100%; box-sizing: border-box; }
+.contact-form input { width: 100%; box-sizing: border-box; }
+
+/* -----------------------
+  1) XS — up to 575.98px (phones)
+  - stacked column, large tap targets, hide side decor
+  ----------------------- */
+@media (max-width: 575.98px) {
+  .about-last-cta { padding: 28px 12px; min-height: auto; margin-top: 6%; }
+  .cta-inner { display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+  .cta-left { order: 0; padding: 8px 6px; text-align: center; }
+  .cta-title { font-size: 20px; text-align: center; }
+  .cta-desc { font-size: 14px; max-width: 100%; margin: 0 auto; }
+  .divider { display: none; height: 0; }
+  .cta-right { order: 1; flex: 1 1 auto; min-width: auto; width: 100%; padding: 0 6px; }
+  .contact-card { padding: 16px; }
+  .contact-form input { height: 40px; padding: 10px; font-size: 14px; }
+  .enroll-btn { height: 44px; font-size: 15px; }
+  .side-decor { display: none; }
+}
+
+/* -----------------------
+  2) SM — 576px to 767.98px (large phones)
+  - stacked but more breathing room
+  ----------------------- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .about-last-cta { padding: 32px 16px; }
+  .cta-inner { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+  .cta-left { padding: 8px 10px; text-align: center; }
+  .cta-title { font-size: 22px; }
+  .cta-desc { font-size: 14px; max-width: 520px; }
+  .divider { display: none; }
+  .cta-right { width: 100%; min-width: auto; }
+  .contact-card { padding: 18px; }
+  .contact-form input { height: 40px; padding: 10px; }
+  .side-decor { display: none; }
+}
+
+/* -----------------------
+  3) MD — 768px to 991.98px (tablets)
+  - horizontal layout: left text + divider + right form
+  - keep side deco hidden or subtle
+  ----------------------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .about-last-cta { padding: 40px 20px; }
+  .cta-inner { display: flex; flex-direction: row; gap: 28px; align-items: center; }
+  .cta-left { flex: 1 1 60%; padding: 12px 18px; text-align: left; }
+  .cta-title { font-size: 24px; text-align: left; }
+  .cta-desc { text-align: left; font-size: 15px; max-width: 520px; margin: 0; }
+  .divider { display: block; height: 200px; }
+  .cta-right { flex: 0 0 320px; min-width: 280px; }
+  .contact-card { padding: 20px; }
+  .contact-form input { height: 38px; padding: 8px 10px; }
+  .enroll-btn { height: 40px; }
+  .side-decor { display: none; } /* keep visuals clean on tablet */
+}
+
+/* -----------------------
+  4) LG — 992px to 1199.98px (desktop)
+  - closer to screenshot: visible side deco, centered layout
+  ----------------------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .about-last-cta { padding: 48px 24px; min-height: 320px; }
+  .cta-inner { display: flex; flex-direction: row; gap: 40px; align-items: center; }
+  .cta-left { flex: 1 1 62%; padding: 20px 24px; text-align: center; }
+  .cta-title { font-size: 28px; }
+  .cta-desc { font-size: 15px; max-width: 560px; margin: 0 auto; text-align: center; }
+  .divider { display: block; height: 220px; width: 2px; }
+  .cta-right { flex: 0 0 320px; min-width: 300px; display:flex; justify-content:center; }
+  .contact-card { padding: 22px; }
+  .contact-form input { height: 36px; }
+  .enroll-btn { height: 42px; padding: 8px 14px; font-size: 15px; }
+  .side-decor { display: block; width: 160px; opacity: 0.98; }
+  .side-decor.left { left: 8px; }
+  .side-decor.right { right: 8px; transform: translateY(-50%) scaleX(-1); }
+}
+
+/* -----------------------
+  5) XL — 1200px to 1399.98px (large desktop)
+  - larger typography and roomy layout
+  ----------------------- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .about-last-cta { padding: 56px 30px; min-height: 360px; }
+  .cta-inner { gap: 48px; }
+  .cta-left { padding: 22px 30px; text-align: left; }
+  .cta-title { font-size: 30px; text-align: left; }
+  .cta-desc { font-size: 16px; max-width: 640px; text-align: left; margin: 0; }
+  .divider { height: 240px; }
+  .cta-right { flex: 0 0 340px; min-width: 320px; }
+  .contact-card { padding: 24px; }
+  .contact-form input { height: 40px; font-size: 15px; }
+  .enroll-btn { height: 44px; font-size: 15px; padding: 10px 16px; }
+  .side-decor { display: block; width: 190px; opacity: 1; }
+}
+
+/* -----------------------
+  6) XXL — 1400px and above (ultra-wide)
+  - maximum spacing and larger visuals
+  ----------------------- */
+@media (min-width: 1400px) {
+  .about-last-cta { padding: 64px 40px; min-height: 380px;  margin-top: 5%; }
+  .cta-inner { gap: 56px; max-width: 1300px; }
+  .cta-left { flex: 1 1 65%; padding: 26px 36px; text-align: left; }
+  .cta-title { font-size: 34px; }
+  .cta-desc { font-size: 17px; max-width: 720px; text-align: left; }
+  .divider { height: 260px; }
+  .cta-right { flex: 0 0 360px; min-width: 340px; }
+  .contact-card { padding: 26px; border-radius: 16px; }
+  .contact-form input { height: 44px; font-size: 16px; padding: 10px 12px; }
+  .enroll-btn { height: 48px; font-size: 16px; padding: 10px 18px; }
+  .side-decor { display: block; width: 220px; opacity: 1; }
+  .side-decor.left { left: 12px; }
+  .side-decor.right { right: 12px; transform: translateY(-50%) scaleX(-1); }
+}
+
+/* -----------------------
+  Small polish & accessibility
+  ----------------------- */
+/* keep inputs and button focus-visible */
+.contact-form input:focus,
+.enroll-btn:focus {
+  outline: 3px solid rgba(174, 232, 108, 0.18);
+  outline-offset: 2px;
+}
+
+/* ensure text doesn't overflow on tiny screens */
+.cta-desc, .cta-title { word-break: break-word; hyphens: auto; }
+
+/* keep the decorative images from blocking interaction */
+.side-decor { pointer-events: none; user-select: none; }

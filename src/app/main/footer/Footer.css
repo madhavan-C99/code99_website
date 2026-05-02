@@ -1,0 +1,176 @@
+.site-footer-f {
+  background: linear-gradient(90deg, #3a1c0f, #5a2a12);
+  color: #fff;
+  width: 100%;
+}
+
+/* ================= BASE LAYOUT ================= */
+
+.footer-inner-f {
+  max-width: 1600px;
+  margin: auto;
+  padding: 50px clamp(20px, 4vw, 80px);
+
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+
+  /* 🔥 FIX */
+  justify-content: center;
+  column-gap: clamp(32px, 4vw, 80px);
+
+  align-items: start;
+}
+
+
+/* Logo */
+.logo-stack-f {
+  display: flex;
+  align-items: center;
+}
+
+.footer-left-f h3 {
+  margin-left: 10px;
+}
+
+.site-logo-f {
+  width: 100px;
+}
+
+.tagline-f {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 260px;
+}
+
+/* Courses + Nav (combined block) */
+.footer-course-nav-f {
+  display: flex;
+  gap: clamp(32px, 4vw, 80px);
+}
+
+
+/* Columns */
+.col-f h4 {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.col-f ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.col-f ul li {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.col-f a {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Icons */
+.icon-list-f li,
+.contact-list-f li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* Footer bottom */
+.footer-bottom-f {
+  text-align: center;
+  padding: 20px;
+}
+
+.divider-footer-f {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  margin-bottom: 10px;
+}
+
+/* ================================================= */
+/* ================= RESPONSIVE ==================== */
+/* ================================================= */
+
+/* X-Small (xs) */
+@media (max-width: 650.98px) {
+  .footer-inner-f {
+    grid-template-columns: 1fr;
+    row-gap: 32px;
+  }
+
+  .footer-course-nav-f {
+    gap: 50px; /* stays side-by-side */
+  }
+}
+
+/* Small (sm) */
+@media (min-width: 650px) and (max-width: 767.98px) {
+  .footer-inner-f {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+  }
+
+  /* Row 1: Logo full width */
+  .footer-left-f {
+    grid-column: 1 / -1;
+  }
+
+  /* Row 2: Courses + Nav + Social */
+  .footer-course-nav-f {
+    grid-column: 1 / 2;
+  }
+
+  .col-social-f {
+    grid-column: 2 / 3;
+  }
+
+  /* Row 3: Get in touch full width */
+  .col-getin-f {
+    grid-column: 1 / -1;
+  }
+
+  /* Keep courses & nav side-by-side */
+  .footer-course-nav-f {
+    gap: 36px;
+  }
+
+  .col-navlink-f {
+    margin-left: 20px;
+  }
+}
+
+
+/* Medium (md) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .footer-inner-f {
+    grid-template-columns: auto auto auto;
+    row-gap: 40px;
+  }
+}
+
+/* Large (lg) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .footer-inner-f {
+    grid-template-columns: auto auto auto;
+    row-gap: 40px;
+  }
+}
+
+/* Extra Large (xl) */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .footer-inner-f {
+    grid-template-columns: auto auto auto auto;
+  }
+}
+
+/* Extra Extra Large (xxl) */
+@media (min-width: 1400px) {
+  .footer-inner-f {
+    grid-template-columns: auto auto auto auto;
+  }
+}

@@ -1,0 +1,247 @@
+diff --cc .gitignore
+index c2658d7,27592c8..0000000
+Binary files differ
+diff --cc src/app/course/company_expects/CompanyExpects.jsx
+index 3601566,c098179..0000000
+--- a/src/app/course/company_expects/CompanyExpects.jsx
++++ b/src/app/course/company_expects/CompanyExpects.jsx
+@@@ -2,12 -2,13 +2,22 @@@
+  import React from "react";
+  import "./CompanyExpects.css";
+  import Blog from "../../Blog/Blog";
+++<<<<<<< HEAD
+ +import { FaBullhorn } from "react-icons/fa";
+ +import { useParams } from "react-router-dom";
+ +import Coursedata from "../coursedata";
+ +import { useEffect } from "react";
+ +
+ +
+++=======
++ // import { FaBullhorn } from "react-icons/fa";
++ import img1 from './CompanyExpectsImages/CompanyExpects_img1.png';
++ import img2 from './CompanyExpectsImages/CompanyExpects_img2.png';
++ import img3 from './CompanyExpectsImages/CompanyExpects_img3.png';
++ import img4 from './CompanyExpectsImages/CompanyExpects_img4.png';
++ import img5 from './CompanyExpectsImages/CompanyExpects_img5.png';
++ import img6 from './CompanyExpectsImages/CompanyExpects_img6.png';
+++>>>>>>> c46484508916e584e002524e3dc1712c40c33ad1
+  
+  const cards = [
+    {
+@@@ -42,19 -49,11 +58,25 @@@
+    },
+  ];
+  
+++<<<<<<< HEAD
+ +
+ +
+++=======
++ const ce_imgs = [
++ 
++ ]
+++>>>>>>> c46484508916e584e002524e3dc1712c40c33ad1
+  
+  export default function CompanyExpects() {
+ +  // Here we fetch data from coursedata
+ +  const { id } = useParams();
+ +const course = Coursedata.find((c) => c.id === id);
+ +
+ +
+ +useEffect(() => {
+ +// helpful debug info
+ +console.log("Current Course ID:", id);
+ +}, [id]);
+    const left = cards.slice(0, 3);
+    const right = cards.slice(3, 6);
+  
+diff --cc src/app/course/course.jsx
+index 15ba0e2,5282f2b..0000000
+--- a/src/app/course/course.jsx
++++ b/src/app/course/course.jsx
+@@@ -17,8 -17,10 +17,14 @@@ import CareerPaths from './career_paths
+  import CourseCurriculum from './course_curriculum/CourseCurriculum';
+  import Certification from '../certification/Certification';
+  import LastCta from './last_cta/LastCta';
+++<<<<<<< HEAD
+ +// import Blog from '../blog/Blog';
+++=======
++ import Blog from "../Blog/Blog";
++ 
+++>>>>>>> c46484508916e584e002524e3dc1712c40c33ad1
+  import Faq from '../faq/Faq';
++ import Comparison from "../comparison/Comparison";
+  
+  import Project_1 from'../../assets/image/Project_1.jpg';
+  import Project_2 from '../../assets/image/Project_2.jpg';
+* Unmerged path node_modules/.vite/deps/_metadata.json
+* Unmerged path node_modules/.vite/deps/iconBase-DRZHKvWd.js.map
+* Unmerged path node_modules/.vite/deps/react-dom-CZLEvuSq.js.map
+diff --git a/src/app/course/career_paths/CareerPaths.jsx b/src/app/course/career_paths/CareerPaths.jsx
+index 07f0d3c..00c9712 100644
+--- a/src/app/course/career_paths/CareerPaths.jsx
++++ b/src/app/course/career_paths/CareerPaths.jsx
+@@ -15,7 +15,8 @@ import {
+   FaBug,
+   FaReact,
+ } from "react-icons/fa";
+-
++import { useParams } from "react-router-dom";
++import Coursedata from "../coursedata";
+ /*
+   Static section: "Career paths after completing this course"
+   - Two columns (5 jobs on left, 5 jobs on right)
+@@ -37,6 +38,18 @@ const allJobs = [
+ ];
+ 
+ export default function CareerPaths() {
++
++//     const { id } = useParams();
++// const course = Coursedata.find((c) => c.id === id);
++
++
++// useEffect(() => {
++// // helpful debug info
++// setPlace(placementdata);
++// console.log("Current Course ID:", id);
++// }, [id]);
++
++
+   // Split the list into two columns (5 jobs each)
+   const leftJobs = allJobs.slice(0, 5);
+   const rightJobs = allJobs.slice(5, 10);
+@@ -46,7 +59,7 @@ export default function CareerPaths() {
+       <div className="cp-inner">
+         <h2 className="cp-title">
+           Career paths{" "}
+-          <span className="cp-highlight">after completing</span> this course
++          <span className="cp-highlight">after completing</span>  course in Chennai
+         </h2>
+         <p className="cp-sub">
+           See how our offline approach helps you learn better and get hired
+diff --git a/src/app/course/coursedata.jsx b/src/app/course/coursedata.jsx
+index b566ce9..7587015 100644
+--- a/src/app/course/coursedata.jsx
++++ b/src/app/course/coursedata.jsx
+@@ -63,28 +63,73 @@ const Coursedata = [
+     reviewpara:"Our offline students share how our practical, hands-on approach to python training in chennai helps them learn faster and understand concepts more clearly. Through guided exercises, real project practice, and continuous mentor support, they build strong technical skills, gain interview confidence, and progress steadily toward achieving their IT career goals.",
+     pefertitle:"",
+     preferpara:"Students choose Code99 IT Academy – Best Software Training Institute in Chennai for its ₹2,500 monthly fee, 100% practical Python training, no online classes, real-time projects, and strong placement support. With a 4.9 Google rating and trusted trainers, Code99 delivers the most reliable python training in Chennai.",
+-    point1head:"100% Practical Training",
+-    point1para:"Learn Python through real hands-on practice that builds strong confidence and immediate job-ready skills.",
+-    point2:"100% Placement Support",
+-    point2para:"Get guided placement support, interview help, and job connections designed to fast-track your Python career.",
+-    point3:"Offline Classes Only (No Online)",
+-    point3para:"Study in real classrooms with direct trainer support for better focus, clarity, and learning results.",
+-    point4:"Affordable Monthly Fee",
+-    point4para:"Code99 offers quality Python training in Chennai with a simple, affordable ₹2,500 monthly fee.",
+-    poin5:"Expert Trainers",
+-    point5para:"Learn from skilled, friendly Python trainers who explain concepts clearly and support every student personally.",
+-    point6:"Course Completion Certification",
+-    point6para:"Receive a recognized certification from Code99 to boost resume visibility and employer trust immediately.",
+-    point7:"Mock Interview & Portfolio Building",
+-    point7para:"Practise real interviews and build a strong project portfolio that impresses Chennai tech recruiters instantly.",
+-    point8:"Institute ID Card",
+-    point8para:"Get an official Code99 student ID card ensuring trust, identity, and smooth access within the institute.",
+-    point9:"Biometric Attendance System",
+-    point9para:"Maintain discipline with biometric attendance that improves consistency, accountability, and professional learning habits.",
++    // Nested array of objects
++    prefercontent : [
++  {
++    title: "100% Practical Training",
++    description:
++      "Learn Python through real hands-on practice that builds strong confidence and immediate job-ready skills."
++  },
++  {
++    title: "100% Placement Support",
++    description:
++      "Get guided placement support, interview help, and job connections designed to fast-track your Python career."
++  },
++  {
++    title: "Offline Classes Only (No Online)",
++    description:
++      "Study in real classrooms with direct trainer support for better focus, clarity, and learning results."
++  },
++  {
++    title: "Affordable Monthly Fee",
++    description:
++      "Code99 offers quality Python training in Chennai with a simple, affordable ₹2,500 monthly fee."
++  },
++  {
++    title: "Expert Trainers",
++    description:
++      "Learn from skilled, friendly Python trainers who explain concepts clearly and support every student personally."
++  },
++  {
++    title: "Course Completion Certification",
++    description:
++      "Receive a recognized certification from Code99 to boost resume visibility and employer trust immediately."
++  },
++  {
++    title: "Mock Interview & Portfolio Building",
++    description:
++      "Practise real interviews and build a strong project portfolio that impresses Chennai tech recruiters instantly."
++  },
++  {
++    title: "Institute ID Card",
++    description:
++      "Get an official Code99 student ID card ensuring trust, identity, and smooth access within the institute."
++  },
++  {
++    title: "Biometric Attendance System",
++    description:
++      "Maintain discipline with biometric attendance that improves consistency, accountability, and professional learning habits."
++  }
++],
++
+     companypara:"Companies expect Python freshers to understand core syntax, write clean code, and think logically while solving real problems. Employers look for basic project experience, Git familiarity, and strong communication skills. Freshers who show curiosity, consistency, and hands-on Python projects stand out instantly and become more hireable in IT roles.",
+-    comptitle1:"",
+-    comdes2:"",
+-    
++    comptitle1:"Strong Python Fundamentals",
++    comdes1:"Companies expect Python freshers to understand core concepts like variables, loops, functions, and data structures. Clean basics help employers trust that you can handle simple tasks, write readable code, and adapt quickly during real project work.",
++    comptitle2:" Ability to Write Clean, Error-Free Code",
++    comdes2:"Employers want freshers who can write clear, structured, and bug-free Python code. Demonstrating proper indentation, naming conventions, and simple error handling shows professionalism, discipline, and job-readiness during interviews or coding tests.",
++    comptitle3:"Logical Thinking and Problem-Solving Skills",
++    comdes3:"Companies look for freshers who can break problems into steps, think logically, and offer practical solutions. Strong reasoning skills help you perform better in coding rounds, debugging tasks, and real project scenarios in IT teams.",
++    comptitle4:"Real-Time Python Project Experience",
++    comdes4:"Employers prefer freshers with at least one or two real projects using Python, databases, or frameworks. Projects show that you can apply concepts, understand workflows, and handle practical challenges—not just classroom theory.",
++    comptitle5:"Basic Knowledge of Frameworks and Databases",
++    comdes5:"Companies expect freshers to know the basics of Django, SQL, or API development. Even introductory knowledge helps you stand out because it shows you're ready for real-world development and backend automation tasks.",
++    comptitle6:"Good Communication and Team Collaboration",
++    comdes6:"Freshers must communicate clearly, ask the right questions, and work well in teams. Employers value polite behavior, responsibility, punctuality, and a positive attitude—qualities that help you fit smoothly into any professional environment. ",
++    paths:"Completing a Python course in Chennai at Code99 IT Academy opens powerful career paths like Python developer, data analyst, backend developer, and automation engineer. With practical training, real projects, and strong logic-building, students become job-ready and confident, securing faster placement opportunities and long-term IT career growth.",
++
++
++
++
+ 
+ 
+ },
+diff --git a/src/app/main/navbar/navbar.jsx b/src/app/main/navbar/navbar.jsx
+index 7cce21e..bce432c 100644
+--- a/src/app/main/navbar/navbar.jsx
++++ b/src/app/main/navbar/navbar.jsx
+@@ -185,7 +185,6 @@ export default function Navbar() {
+ // import { Link, useNavigate } from "react-router-dom";
+ // import "./navbar.css";
+ // import logo from "../../../assets/image/logo.png";
+-
+ // export default function Navbar() {
+ //   const [open, setOpen] = useState(false);
+ //   const dropdownRef = useRef(null);
+diff --git a/src/app/placement/placement.jsx b/src/app/placement/placement.jsx
+index fe9c621..ad7f3c9 100644
+--- a/src/app/placement/placement.jsx
++++ b/src/app/placement/placement.jsx
+@@ -7,11 +7,6 @@ import Coursedata from '../course/coursedata';
+ export default function Placement() {
+   console.log("Hello")
+   const [place, setPlace] = useState([]);
+-
+-  // useEffect(() => {
+-  //   setPlace(placementdata);
+-  // }, []);
+-// ------------
+   const { id } = useParams();
+ const course = Coursedata.find((c) => c.id === id);
+ 

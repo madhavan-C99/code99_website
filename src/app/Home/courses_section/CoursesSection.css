@@ -1,0 +1,184 @@
+/* ---------------------- Base / Mobile-first ---------------------- */
+* { box-sizing: border-box; }
+
+.cs-section {
+  width: 100%;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  margin-top: 2%;
+}
+
+.cs-container {
+  width: 96%;
+  max-width: 1400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Title */
+.cs-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 auto;
+}
+.cs-sub {
+  color: #767676;
+  font-size: 0.94rem;
+  margin-top: 12px;
+  margin-bottom: 18px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Row */
+.cs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+  align-items: stretch;
+  padding-top: 10px;
+}
+
+/* ---------------- CARD (FIXED SIZE) ---------------- */
+.cs-card {
+  flex: 0 0 250px;
+  width: 250px;
+  max-width: 250px;
+  height: 310px;
+
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(13, 26, 34, 0.08);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  border: 1px solid gainsboro;
+}
+
+.cs-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(13,26,34,0.12);
+}
+
+/* Header */
+.cs-header {
+  height: 120px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+
+.cs-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  margin-right: 12px;
+}
+
+.cs-card-title {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.1;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+}
+
+/* Body */
+.cs-card-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.cs-badge {
+  background: linear-gradient(90deg,#90D916,#4C730C);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 5px;
+  border-radius: 4px;
+  width: 50%;
+}
+
+.cs-course-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #343434;
+}
+
+.cs-course-subtitle {
+  font-size: 12px;
+  color: #767676;
+}
+
+.cs-price {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+}
+
+.cs-per-month {
+  font-size: 11px;
+  font-weight: 400;
+  color: #767676;
+}
+
+/* Button */
+.cs-join-btn {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 0;
+  border-radius: 6px;
+  text-decoration: none;
+  background: #fff;
+  color: #528300;
+  border: 1px solid #bfe9b9;
+  transition: all 160ms ease;
+}
+
+.cs-join-btn:hover {
+  background: #528300;
+  color: #fff;
+  border-color: #528300;
+}
+
+/* ---------------- RESPONSIVE RULES ---------------- */
+
+/* Mobile: 1 card centered */
+@media (max-width: 575.98px) {
+  .cs-container {
+    width: 100%;
+  }
+
+  .cs-section{
+    margin-top: 7%;
+  }
+}
+
+/* Tablet: 2 cards */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .cs-container {
+    max-width: 600px;
+  }
+}
+
+/* Desktop & above: STRICT 3 cards max */
+@media (min-width: 992px) {
+  .cs-container {
+    max-width: 860px; /* 250px × 3 + gaps */
+  }
+}

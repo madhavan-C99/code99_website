@@ -1,0 +1,25 @@
+/* ScrollToTopButton.css */
+.stt-btn {
+  position: fixed;
+  right: 30px;
+  bottom: 20px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg,#8FD84B 0%,#5AA30E 100%);
+  color: white;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  cursor: pointer;
+  z-index: 9999;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.stt-btn:focus { outline: 3px solid rgba(0,0,0,0.08); }
+.stt-btn:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+@media (max-width: 640px) {
+  .stt-btn { right: 16px; bottom: 30px; width: 48px; height: 48px; }
+}

@@ -1,0 +1,118 @@
+/* AboutCarousel.css - beginner friendly, flex only */
+
+.about-carousel {
+  width: 100%;
+  max-width: 97%; 
+  margin: 30px auto;
+  margin-bottom: 0px;
+}
+
+/* viewport holds the visible area */
+.carousel-viewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f5f5f5; /* small bg while images load */
+  position: relative;
+  margin-bottom: 15px;
+}
+
+/* track is a flex container with slides in a row */
+.carousel-track {
+  display: flex; /* only flex used */
+  width: 100%;
+  will-change: transform; /* hint to browser for smoother animations */
+}
+
+.carousel-track.with-transition {
+  transition-property: transform;
+  transition-timing-function: ease;
+  /* duration is set inline from JS to keep in sync with config */
+}
+
+.carousel-track.no-transition {
+  transition: none;
+}
+
+/* each slide takes 100% of viewport width */
+.carousel-slide {
+  min-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none; /* prevent accidental drags on images; indicators still clickable */
+}
+
+.carousel-slide img {
+  width: 100%;
+  object-fit: cover;
+  pointer-events: none; 
+}
+
+/* Indicators (below the image) */
+.indicators {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+  gap: 10px;
+}
+
+/* the dot class name requested: slide-indicator */
+.slide-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.25);
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.slide-indicator:hover,
+.slide-indicator:focus {
+  transform: scale(1.15);
+}
+
+.slide-indicator.active {
+  background: rgba(0,0,0,0.85);
+  width: 12px;
+  height: 12px;
+}
+
+/* responsive tweak */
+@media (max-width: 900px) {
+  .carousel-slide img {
+    height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .carousel-slide img {
+    height: 160px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* to remove white space below 900px */
+.indicators {
+  margin-top: 5px !important;   /* previously 10px */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;                      /* optional tightening */
+}

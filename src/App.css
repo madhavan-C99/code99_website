@@ -1,0 +1,64 @@
+/* navbar.css - OPTION C (flex-grow space) */
+
+.primary-nav-wrapper-p {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.primary-nav-p {
+  display: flex;
+  align-items: center;
+  padding: 8px 24px;
+  background: linear-gradient(90deg, rgba(174,232,108,1) 10%, rgba(105,178,21,0.98) 100%);
+  color: #000;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* left - phone */
+.primary-phone-p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;      /* prevents phone from shrinking too much */
+}
+
+.phone-icon-p { font-size:18px; }
+.phone-number-p { font-size: 15px; }
+
+/* right - paragraph expands to fill remaining space */
+.primary-para-p {
+  flex: 1 1 auto;      /* this is the key */
+  display: flex;
+  justify-content: center; /* or flex-end if you want right-aligned */
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+.primary-para-p p {
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis; /* safety fallback */
+}
+
+/* small desktop spacing adjustments */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .primary-nav-p { padding: 8px 16px; }
+  .primary-para-p p { font-size: 15px; }
+}
+
+/* larger desktop */
+@media (min-width: 1200px) {
+  .primary-nav-p { padding: 10px 28px; }
+  .primary-para-p p { font-size: 16px; }
+}
+
+/* hide on tablet+mobile */
+@media (max-width: 991.98px) {
+  .primary-nav-wrapper-p { display: none !important; }
+}

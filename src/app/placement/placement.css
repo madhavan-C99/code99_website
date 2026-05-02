@@ -1,0 +1,152 @@
+:root {
+  --pc-accent: #AEE86C;
+}
+
+/* SECTION */
+.pc-section {
+  margin-top: 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.pc-title {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.pc-highlight {
+  background: var(--pc-accent);
+  padding: 4px 10px;
+  border-radius: 18px;
+}
+
+.pc-desc {
+  max-width: 900px;
+  margin: 0 auto 32px;
+  font-size: 15px;
+  color: #555;
+}
+
+/* CAROUSEL */
+.pc-carousel {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 2%;
+}
+
+/* TRACK */
+.pc-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  will-change: transform;
+  animation-play-state: running;
+}
+
+/* PAUSE */
+.pc-carousel:hover .pc-track {
+  animation-play-state: paused !important;
+}
+
+/* CARD */
+.pc-card {
+  width: 300px;
+  height: 390px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.06);
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* AVATAR */
+.pc-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #000;
+}
+
+/* TEXT — LOCK TO SINGLE LINE */
+.pc-name,
+.pc-role {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* NAME */
+.pc-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* COMPANY */
+.pc-company {
+  width: 140px;
+  max-height: 50px;
+  object-fit: contain;
+}
+
+/* ROLE */
+.pc-role {
+  background: var(--pc-accent);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ANIMATION */
+@keyframes pc-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--pc-distance)); }
+}
+
+/* -------------------- */
+/* RESPONSIVE (PRO)     */
+/* -------------------- */
+
+/* TABLET — 4 CARDS */
+@media (max-width: 1024px) {
+  .pc-card {
+    width: 280px; /* strong presence */
+  }
+}
+
+/* SMALL TABLET — 2 CARDS */
+@media (max-width: 575px) {
+  .pc-card {
+    width: 260px; /* DO NOT shrink further */
+    height: 360px;
+  }
+
+  .pc-section {
+  margin-top: 30px;}
+
+  .pc-carousel{
+    margin-top: 5%;
+  }
+
+
+}
+
+/* MOBILE — 1 CARD (375px & below) */
+@media (max-width: 375px) {
+  .pc-carousel {
+    padding-left: 16px; /* breathing room */
+  }
+
+  .pc-card {
+    width: 260px;
+    height: 360px;
+  }
+}

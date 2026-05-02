@@ -1,0 +1,261 @@
+/* career_paths/CareerPaths.css */
+
+.cp-section {
+  width: 100%;
+  background: #fff;
+  margin-top: 2%;
+}
+
+.cp-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cp-title {
+  font-size: 30px;
+  font-weight: 600;
+  font-family: "poppins";
+}
+
+/* Highlight: green background, black text */
+.cp-highlight {
+  background: #AEE86C;
+  padding: 0px 6px;
+  border-radius: 15px;
+  font-family: "poppins";
+}
+
+.cp-sub {
+  max-width: 900px;
+  margin: 12px auto 0px auto;
+  color: #666;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+
+/* Layout - two columns */
+.cp-columns {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  align-items: center;
+  width: 85%;
+  margin: 0px auto;
+  margin-top: 3%;
+}
+
+.cp-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1 1 0;
+  min-width: 260px;
+}
+
+/* Card */
+.cp-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(15, 32, 55, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  gap: 14px;
+  min-height: 64px;
+  box-shadow: 0 12px 20px rgba(15, 32, 55, 0.08);
+}
+
+/* Green icon box */
+.icon-placeholder {
+  flex: 0 0 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #AEE86C; /* same as highlight green */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-placeholder img{
+  height: 50%;
+  width: 50%;
+}
+
+/* Icon style */
+.icon-placeholder svg {
+  color: #fff; /* white icon */
+  font-size: 10px;
+}
+
+/* Card text */
+.cp-card-content {
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.cp-job-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #222;
+}
+
+.cp-salary {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: #666;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+/* Hover animation */
+.cp-card:hover {
+  transform: translateY(-4px);
+  transition: transform 180ms ease;
+}
+
+
+
+
+
+
+
+
+/* ---------- XS: Mobile portrait — stack columns (very small phones) ---------- */
+@media (max-width: 575.98px) {
+
+  .cp-title {
+  font-size: 25px;
+}
+  .cp-columns {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    padding: 0 8px;
+  }
+
+  .cp-column {
+    width: 100%;
+    max-width: 420px; /* narrow centered column on phones */
+    padding: 0;
+    gap: 12px;
+  }
+
+  .cp-card {
+    width: 100%;
+    padding: 12px;
+    gap: 12px;
+    min-height: 60px;
+  }
+
+  .icon-placeholder { flex: 0 0 44px; height: 44px; border-radius: 10px; }
+  .cp-job-title { font-size: 14px; }
+  .cp-salary { font-size: 12px; margin-left: 8px; }
+}
+
+/* ---------- SM: Mobile large / landscape phones — keep stacked ---------- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+
+  .cp-title {
+  font-size: 25px;
+}
+
+  .cp-columns {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    padding: 0 10px;
+  }
+
+  .cp-column {
+    width: 100%;
+    max-width: 520px; /* a bit wider on large phones */
+    gap: 14px;
+  }
+
+  .cp-card {
+    width: 100%;
+    padding: 14px;
+    gap: 14px;
+    min-height: 64px;
+  }
+
+  .icon-placeholder { flex: 0 0 48px; height: 48px; border-radius: 12px; }
+  .cp-job-title { font-size: 15px; }
+  .cp-salary { font-size: 12px; }
+}
+
+/* ---------- MD: Tablets (restore two-column, but tuned) ---------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .cp-columns {
+    flex-direction: row;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 12px;
+  }
+
+  .cp-column { flex: 1 1 0; min-width: 260px; gap: 16px; }
+  .cp-card { padding: 14px; gap: 14px; min-height: 68px; }
+  .icon-placeholder { flex: 0 0 48px; height: 48px; }
+  .cp-job-title { font-size: 15px; }
+  .cp-salary { font-size: 13px; }
+}
+
+/* ---------- LG: Small laptops — two columns with comfy spacing ---------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .cp-columns {
+    gap: 28px;
+    width: 88%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  .cp-column { min-width: 300px; }
+  .cp-card { padding: 16px; gap: 16px; min-height: 72px; border-radius: 14px; }
+  .icon-placeholder { width: 56px; height: 56px; border-radius: 12px; font-size: 22px; }
+  .cp-job-title { font-size: 15.5px; }
+  .cp-salary { font-size: 14px; }
+}
+
+/* ---------- XL: Larger desktop — scale up padding & icons ---------- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .cp-columns {
+    gap: 36px;
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .cp-column { min-width: 320px; }
+  .cp-card { padding: 18px; gap: 18px; min-height: 76px; }
+  .icon-placeholder { width: 64px; height: 64px; border-radius: 14px; font-size: 24px; }
+  .cp-job-title { font-size: 16px; }
+  .cp-salary { font-size: 14px; }
+}
+
+/* ---------- XXL: Ultra wide — generous spacing ---------- */
+@media (min-width: 1400px) {
+  .cp-columns {
+    gap: 48px;
+  }
+
+  .cp-column { min-width: 340px; }
+  .cp-job-title { font-size: 17px; }
+   .cp-salary { font-size: 15px; } 
+}
+
+/* small utility: keep job title readable on narrow devices */
+@media (max-width: 767.98px) {
+  .cp-job-title { word-break: break-word; hyphens: auto; }
+  .cp-salary { white-space: nowrap; }
+}
+

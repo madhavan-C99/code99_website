@@ -1,0 +1,207 @@
+.team-section-team {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-sub-team{
+  color: black;
+}
+
+/* TABS - fixed for horizontal scrolling on mobile */
+.team-tabs-team {
+  width: 100%;               /* ensure it can overflow within the section */
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;  /* IMPORTANT: allow natural horizontal overflow */
+  margin-bottom: 30px;
+  margin-top: 30px;
+
+  overflow-x: auto;            /* enable horizontal scroll */
+  overflow-y: hidden;          /* prevent vertical scroll */
+  white-space: nowrap;
+  scroll-behavior: smooth;     /* smooth scrolling */
+  scroll-snap-type: x mandatory; /* snap effect */
+  -webkit-overflow-scrolling: touch; /* smooth momentum scrolling on iOS */
+
+  scrollbar-width: none;       /* Firefox hide scrollbar */
+  padding-bottom: 6px;         /* small padding so touch area is comfortable */
+}
+
+.team-tabs-team::-webkit-scrollbar {
+  display: none;               /* Chrome/Safari hide scrollbar */
+}
+
+.team-tabs-team button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: 2px solid #AEE86C4A;
+  background: white;
+  color: black;
+  cursor: pointer;
+  font-weight: 600;
+
+  scroll-snap-align: start;    /* each button snaps into place */
+  flex-shrink: 0;              /* prevents shrinking so tabs overflow horizontally */
+  display: inline-flex;        /* keep buttons inline for snap behavior */
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  outline: none;
+}
+
+
+.tab-active-team {
+  background: #AEE86C4A !important;
+  color: black !important;
+}
+
+/* ---------------------------- */
+/* GRID                         */
+/* ---------------------------- */
+
+.team-grid-team {
+  display: grid;
+  gap: 25px;
+  column-gap: 5%;
+  margin-top: 20px;
+
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Animation */
+.fade-slide-team {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.35s ease;
+}
+
+/* ---------------------------- */
+/* CARD                         */
+/* ---------------------------- */
+
+.team-card-team {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: rgba(67, 71, 85, 0.27) 0px 0px 0.25em, rgba(90, 125, 188, 0.05) 0px 0.25em 1em;
+}
+
+.team-card-logo-team {
+  background-image: url("../../../assets/AboutTeamImgs/Team_C99_Logo.png");
+  background-size: 110px;
+  background-repeat: no-repeat;
+  background-position: top right;
+  opacity: 0.35;
+
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: -22px;
+  right: -30px;
+  pointer-events: none;
+}
+
+.team-photo-team {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+}
+
+.team-name-team {
+  margin-top: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.team-role-team {
+  font-size: 14px;
+  color: #444;
+}
+
+/* View More Button */
+.view-more-btn-team {
+  margin: 20px auto;
+  display: block;
+  background: #490D06;
+  color: white;
+  font-weight: 500;
+  padding: 10px 22px;
+  border-radius: 20px;
+}
+
+/* ---------------------------- */
+/* RESPONSIVE BREAKPOINTS       */
+/* ---------------------------- */
+
+/* XS */
+@media (max-width: 575.98px) {
+  .team-grid-team {
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+  .team-tabs-team {
+    justify-content: flex-start;
+  }
+}
+
+/* SM */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .team-grid-team {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-tabs-team {
+    justify-content: flex-start;
+  }
+}
+
+/* MD */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .team-grid-team {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid-team {
+    column-gap: 20%;
+  }
+
+  .team-tabs-team {
+    justify-content: flex-start;
+  }
+
+}
+
+/* LG */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .team-grid-team {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .team-tabs-team {
+    justify-content: flex-start;
+  }
+}
+
+/* XL */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .team-grid-team {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* XXL */
+@media (min-width: 1400px) {
+  .team-grid-team {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

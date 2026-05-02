@@ -1,0 +1,149 @@
+.psl-section {
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  margin-top: 3%;
+}
+
+.psl-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+}
+
+.psl-title span {
+  background: #aee86c;
+  padding: 0 8px;
+  border-radius: 14px;
+}
+
+/* Viewport */
+.psl-carousel {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Track */
+.psl-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+/* Logo wrapper — controls spacing */
+.psl-item {
+  flex: 0 0 auto;
+  padding: 0 18px;
+}
+
+/* Logo image — desktop default */
+.psl-item img {
+  object-fit: contain;
+  display: block;
+}
+
+/* ===============================
+   Animations (DO NOT TOUCH)
+================================ */
+
+@keyframes psl-scroll-right {
+  from {
+    transform: translateX(var(--psl-distance));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes psl-scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--psl-distance));
+  }
+}
+
+/* ===============================
+   RESPONSIVE BREAKPOINTS
+================================ */
+
+/* Large desktops / 2K+ */
+@media (min-width: 1600px) {
+  .psl-item {
+    padding: 0 20px;
+  }
+
+  .psl-item img {
+    width: 200px;
+  }
+}
+
+/* Standard laptops (≤1440px) */
+@media (max-width: 1599.98px) {
+  .psl-item {
+    padding: 0 16px;
+  }
+
+  .psl-item img {
+    width: 200px;
+  }
+}
+
+/* Tablets / small laptops */
+@media (max-width: 1024px) {
+  .psl-section {
+    padding: 40px 0;
+
+  }
+
+  .psl-title {
+    font-size: 24px;
+    margin-bottom: 26px;
+  }
+
+  .psl-item {
+    padding: 0 14px;
+  }
+
+  .psl-item img {
+    width: 200px;
+  }
+}
+
+/* Tablets / large phones */
+@media (max-width: 768px) {
+  .psl-title {
+    font-size: 22px;
+  }
+
+  .psl-item {
+    padding: 0 12px;
+  }
+
+  .psl-item img {
+    width: 150px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .psl-section {
+    padding: 22px 0;
+    margin-top: 7%;
+  }
+
+  .psl-title {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .psl-item {
+    padding: 0 10px;
+  }
+
+  .psl-item img {
+    width: 130px;
+  }
+}

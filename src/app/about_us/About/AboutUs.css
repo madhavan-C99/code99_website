@@ -1,0 +1,417 @@
+/* top title */
+.top-title {
+  margin-bottom: 15px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-title-sub {
+    font-size: 30px;
+    font-family: "poppins";
+    font-weight: 600;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.top-title-para {
+    font-size: 17px;
+    font-weight: 400;
+    margin-bottom: 15px;
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Basic reset for the section */
+.about-section {
+  padding: 32px 20px;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111;
+  margin-top: 0 !important; 
+}
+
+/* center container and limit width */
+.about-container {
+  margin: 0 auto;
+  display: flex;           /* layout using flex only */
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 10px;
+  margin-top: 30px;
+}
+
+/* LEFT: image wrapper (keeps image responsive) */
+.about-left {
+  flex: 1 1 45%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* image should scale but keep aspect */
+.about-image {
+  width: 320px;            /* desktop size similar to screenshot */
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* RIGHT: text content */
+.about-right {
+  flex: 1 1 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 20px;
+}
+
+
+/* small green pill for part of brand */
+.brand-pill {
+  background: #AEE86C;     /* highlight color */
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #000;             /* black text as requested */
+  margin-right: 6px;
+}
+
+/* Main heading with highlighted word */
+.main-heading-about {
+  font-size: 30px;
+  margin: 0;
+  gap: 10px;
+}
+
+/* highlight style for the single word (About) */
+.main-heading-about .highlight {
+  color: #000;             /* text black */
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* sub-heading bold */
+.sub-heading {
+  font-size: 17px;
+  margin: 6px 0 4px 0;
+  font-weight: 800;
+}
+
+/* paragraph text */
+.about-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #333;
+  margin: 0 0 12px 0;
+}
+
+/* button wrapper centers button like the screenshot */
+.button-wrap {
+  display: flex;
+  justify-content: center; /* centers button horizontally */
+  margin-top: 8px;
+}
+
+/* enroll button */
+.enroll-btn-abt {
+  background: #490D06;    /* requested button color */
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 24px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 140px;
+}
+
+/* hover effect (subtle) */
+.enroll-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ===========================
+  AboutUs — Responsive overrides
+  =========================== */
+
+/* Base — mobile defaults */
+.about-section {
+  padding: 20px 14px;
+}
+
+.top-title-sub {
+  font-size: 20px;
+  line-height: 1.06;
+  text-align: center;
+}
+
+.top-title p {
+  font-size: 15px;
+  margin-bottom: 12px;
+  color: #111;
+}
+
+/* stacked layout by default (mobile) */
+.about-container {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+  padding: 8px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* image: scale fluidly */
+.about-left { width: 100%; display: flex; justify-content: center; }
+.about-image {
+  width: 92%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+}
+
+/* content column: full width on mobile */
+.about-right {
+  width: 100%;
+  padding: 6px 4px;
+  text-align: center;
+}
+
+/* headings/text tuned for small screens */
+.main-heading { font-size: 20px; margin-bottom: 8px; text-align: center; }
+.about-text { font-size: 14px; line-height: 1.55; text-align: center; margin-bottom: 12px; }
+.button-wrap { justify-content: center; }
+
+/* btn adjustments */
+.enroll-btn-abt { min-width: 140px; padding: 10px 16px; }
+
+/* -------------------------
+  1) XS <= 575.98px
+  ------------------------- */
+@media (max-width: 575.98px) {
+  .about-section { padding: 16px 12px; }
+  .top-title-sub { font-size: 18px; }
+  .top-title p { font-size: 14px; }
+  .about-image { max-width: 360px; }
+  .main-heading { font-size: 18px; }
+  .about-text { font-size: 13.5px; }
+  .enroll-btn-abt { font-size: 14px; min-width: 120px; }
+}
+
+/* -------------------------
+  2) SM 576px - 767.98px
+  stacked but more breathing room
+  ------------------------- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .about-section { padding: 18px 14px; }
+  .about-container { gap: 20px; }
+  .top-title-sub { font-size: 22px; }
+  .about-image { max-width: 420px; }
+  .main-heading { font-size: 20px; }
+  .about-text { font-size: 14px; max-width: 95%; margin-left: auto; margin-right: auto; }
+}
+
+/* -------------------------
+  3) MD 768px - 991.98px
+  switch to two-column: image left, content right
+  ------------------------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .about-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .about-left { flex: 1 1 44%; display:flex; justify-content:center; }
+  .about-right { flex: 1 1 56%; padding: 8px 18px;  }
+
+  .about-image { width: 100%; max-width: 380px; }
+  .main-heading { font-size: 24px;}
+  .about-text { font-size: 15px; max-width: 100%; }
+  .top-title-sub { font-size: 24px; text-align: center; }
+  .button-wrap { justify-content: flex-start; }
+}
+
+/* -------------------------
+  4) LG 992px - 1199.98px
+  desktop two-column — balanced proportions
+  ------------------------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+
+  .about-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .about-container { gap: 32px; padding: 12px 10px; }
+  .about-left { flex: 0 0 48%; }
+  .about-right { flex: 0 0 52%; padding: 12px 20px; }
+  .about-image { max-width: 460px; }
+  .main-heading { font-size: 28px; line-height: 1.06; }
+  .about-text { font-size: 15px; max-width: 100%; }
+  .top-title-sub { font-size: 26px; }
+  .button-wrap { justify-content: flex-start; }
+}
+
+/* -------------------------
+  5) XL 1200px - 1399.98px
+  larger desktop
+  ------------------------- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+
+  .about-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .about-container { gap: 36px; padding: 14px 18px; }
+  .about-left { flex: 0 0 46%; }
+  .about-right { flex: 0 0 54%; padding: 16px 28px; }
+  .about-image { max-width: 520px; }
+  .main-heading { font-size: 30px; }
+  .about-text { font-size: 15.5px; max-width: 720px; }
+  .top-title-sub { font-size: 28px; }
+}
+
+/* -------------------------
+  6) XXL >= 1400px
+  ultra-wide
+  ------------------------- */
+@media (min-width: 1400px) {
+  
+  .about-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .about-section { padding: 40px 32px; }
+  .about-container { gap: 44px; max-width: 1200px; margin: 0 auto; }
+  .about-left { flex: 0 0 44%; }
+  .about-right { flex: 0 0 56%; padding: 20px 36px; }
+  .about-image { max-width: 600px; }
+  .main-heading { font-size: 34px; }
+  .about-text { font-size: 16px; line-height: 1.7; max-width: 760px; }
+  .top-title-sub { font-size: 30px; text-align: left; }
+  .top-title p { font-size: 16px; max-width: 900px; }
+}
+
+/* small polish */
+.enroll-btn-abt:focus { outline: 3px solid rgba(174,232,108,0.24); outline-offset: 3px; }
+.main-heading, .top-title-sub { word-break: break-word; hyphens: auto; }
+
+
+
+
+
+
+
+
+
+
+
+/* to reduce the heading size of "Why Code99 IT Academy Is the Best IT Training Institute in Chennai" */
+
+/* =============================================
+   RESPONSIVE FONT SIZES FOR ABOUT-US HEADINGS
+   ============================================= */
+
+/* Base (mobile first) */
+.top-title-sub {
+  font-size: 22px !important;
+  line-height: 1.2;
+}
+
+.main-heading-about {
+  font-size: 22px !important;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* ---------- XS <= 575px ---------- */
+@media (max-width: 575.98px) {
+  .top-title-sub {
+    font-size: 20px !important;
+  }
+  .main-heading-about {
+    font-size: 20px !important;
+  }
+}
+
+/* ---------- SM: 576px - 767px ---------- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .top-title-sub {
+    font-size: 24px !important;
+  }
+  .main-heading-about {
+    font-size: 24px !important;
+  }
+}
+
+/* ---------- MD: 768px - 991px ---------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .top-title-sub {
+    font-size: 26px !important;
+  }
+  .main-heading-about {
+    font-size: 26px !important;
+  }
+}
+
+/* ---------- LG: 992px - 1199px ---------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .top-title-sub {
+    font-size: 28px !important;
+  }
+  .main-heading-about {
+    font-size: 28px !important;
+  }
+}
+
+/* ---------- XL: 1200px - 1399px ---------- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .top-title-sub {
+    font-size: 30px !important;
+  }
+  .main-heading-about {
+    font-size: 30px !important;
+  }
+}
+
+/* ---------- XXL: >= 1400px ---------- */
+@media (min-width: 1400px) {
+  .top-title-sub {
+    font-size: 34px !important;
+  }
+  .main-heading-about {
+    font-size: 34px !important;
+  }
+}

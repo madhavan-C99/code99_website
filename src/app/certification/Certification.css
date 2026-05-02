@@ -1,0 +1,393 @@
+/* ============================
+   File: src/certification/Certification.css
+   ============================ */
+
+/* Outer section spacing */
+.cert-wrap {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  margin-top: 2% ;
+}
+
+/* Outer white card with soft green border and slight bottom green shadow */
+.cert-card {
+  width: 100%;
+  max-width: 1200px;
+  border-radius: 18px;
+  border: 1px solid #AEE86C; 
+  background: #ffffff;
+  box-shadow: 0 14px 0 #AEE86C; /* soft green bottom accent */
+  padding: 22px;
+}
+
+/* Inner padding */
+.cert-inner {
+  padding: 24px;
+}
+
+/* Title area */
+.cert-title {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cert-title h2 {
+  font-family: "poppins";
+  font-size: 30px;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cert-title .pill {
+  background: #AEE86C;
+  padding: 0px 6px;
+  border-radius: 15px;
+  font-size: 30px;
+}
+
+.cert-intro {
+  margin-top: 12px;
+  color: #6b6b6b;
+  line-height: 1.6;
+  font-size: 15px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Main content area (two columns using flex) */
+.cert-content {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Left column */
+.cert-left {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 260px;
+}
+
+/* Badges row: 3 badges horizontally using flex */
+.badges-row {
+  display: flex;
+  gap: 12px;
+}
+
+/* Single badge */
+.badge-item {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.badge-img {
+  width: 150px;
+  height: 150px;
+}
+
+.badge-label {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #111827;
+}
+
+/* Supporting paragraph */
+.cert-support {
+  margin-top: 20px;
+  text-align: center;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 0 18px;
+}
+
+/* Right column (carousel) */
+.cert-right {
+  max-width: 420px;
+  min-width: 240px;
+  height: 580px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Soft green background area */
+.cert-preview-outer {
+  width: 450px;
+  background: #f3fbef;
+  border-radius: 12px;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+/* White inner card */
+.cert-preview-inner {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* certificate image */
+.certificate-img {
+  max-height: 300px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Dots row */
+.dots-row {
+  margin-top: 14px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* dot button */
+.dot {
+  padding: 0;               
+  width: 12px;             
+  height: 12px;
+  border-radius: 50%;
+  background: #d1d5db;
+  cursor: pointer;
+}
+
+/* active dot */
+.dot-active {
+  background: #AEE86C;
+  transform: scale(1.2);
+}
+
+/* focus ring for accessibility */
+.dot:focus {
+  box-shadow: 0 0 0 3px rgba(63, 159, 76, 0.18);
+}
+
+
+
+
+
+
+
+
+
+
+/* Safety: responsive image defaults */
+.cert-wrap img { max-width: 100%; height: auto; display: block; }
+
+/* ---------- XS: <= 575.98px (mobile portrait) ---------- */
+@media (max-width: 575.98px) {
+  .cert-wrap {
+    padding: 12px 14px;
+    height: auto;
+    margin-top: 7% ;
+  }
+
+  .cert-card {
+    padding: 16px;
+    max-width: 100%;
+    box-shadow: none;          /* remove heavy shadow on tiny screens if desired */
+  }
+
+  .cert-inner { padding: 12px; }
+
+  .cert-title h2 { font-size: 20px; display: block; }
+  .cert-title .pill { font-size: 18px; padding: 2px 8px; vertical-align: middle; }
+
+  /* Stack columns vertically */
+  .cert-content {
+    flex-direction: column;
+    gap: 18px;
+    align-items: center;
+    margin-top: 18px;
+  }
+
+  .cert-left {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .badges-row {
+    margin-top: 20px; /* reduce big top offset */
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .badge-item { flex: 0 0 auto; }
+  .badge-img { width: 120px; height: 120px; }
+
+  .cert-support { padding: 0 8px; font-size: 14px; }
+
+  /* make carousel area responsive */
+  .cert-right {
+    width: 60%;
+    max-width: 560px;
+    height: auto;
+    min-height: 260px;
+    margin: 0 auto;
+  }
+
+  .cert-preview-outer { padding: 12px; width: 98%; }
+  .cert-preview-inner { padding: 10px; }
+
+  .certificate-img { max-height: 260px; width: auto; object-fit: contain; }
+
+  .dots-row { margin-top: 10px; gap: 12px; }
+}
+
+/* ---------- SM: 576px - 767.98px (large phones / small tablets) ---------- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .cert-wrap {
+    padding: 14px 18px;
+    height: auto;
+    margin-bottom: 36px;
+  }
+
+  .cert-card {  max-width: 100%; box-shadow: 0 10px 0 #AEE86C; }
+
+  .cert-inner { padding: 16px; }
+
+  .cert-title {
+    margin-bottom: 0;
+  }
+
+  .cert-title h2 { font-size: 22px; }
+  .cert-title .pill { font-size: 20px; }
+
+  .cert-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cert-left { width: 100%; max-width: 720px; text-align: center; margin-top: 0; }
+  .badges-row { margin-top: 10px; gap: 12px; }
+
+  .badge-img { width:140px; height: 140px;}
+  .cert-support { font-size: 14.5px; padding: 0 12px; }
+
+  .cert-right { width: 100%; max-width: 500px; min-height: 300px; }
+  .cert-preview-outer { padding: 14px; }
+  .certificate-img { max-height: 300px; }
+}
+
+/* ---------- MD: 768px - 991.98px (TABLET) ---------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .cert-wrap {
+    padding: 18px 22px;
+    height: 700px; 
+  }
+
+  .cert-card { padding: 20px; max-width: 980px; }
+
+  .cert-inner { padding: 20px; }
+
+  .cert-title h2 { font-size: 26px; }
+  .cert-title .pill { font-size: 24px; }
+
+  /* restore two-column layout but reduce badge top offset */
+  .cert-content {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+    justify-content: center;
+  }
+
+  .cert-left { flex: 1 1 200px; min-width: 260px; }
+  .badges-row { margin-top: 10px; gap: 14px; justify-content: flex-start; }
+
+  .badge-img { width: 120px; height: 120px; }
+  .cert-support { text-align: left; padding: 0 8px; }
+
+  .cert-right { max-width: 360px; min-width: 200px; height: 300px; }
+  .cert-preview-outer { padding: 16px; width:360px ; }
+  .certificate-img { max-height: 320px; width: 70%; }
+  .dots-row { margin-top: 16px; }
+}
+
+/* ---------- LG: 992px - 1199.98px (SMALL LAPTOP) ---------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .cert-wrap { padding: 20px 28px; height: 700px; margin-bottom: 50px; }
+  .cert-card { max-width: 1100px; padding: 22px; }
+
+  .cert-title h2 { font-size: 28px; }
+  .cert-title .pill { font-size: 28px; }
+
+  .cert-content { gap: 22px; align-items: flex-start; }
+
+  .cert-left { flex: 1 1 520px; min-width: 320px; }
+  .badges-row { margin-top: 30px; gap: 16px; }
+
+  .badge-img { width: 140px; height: 140px; }
+  .cert-support { font-size: 15px; }
+
+  .cert-right { max-width: 420px; height: 600px; }
+  .cert-preview-inner { min-height: 320px; }
+  .certificate-img { max-height: 300px; }
+}
+
+/* ---------- XL: 1200px - 1399.98px (LARGER DESKTOP) ---------- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .cert-wrap { padding: 20px 32px; height: 700px; margin-bottom: 50px; margin-top: 100px; }
+  .cert-card { max-width: 1200px; padding: 24px; }
+
+  .cert-title h2 { font-size: 30px; }
+  .cert-title .pill { font-size: 30px; }
+
+  .cert-content { gap: 24px; }
+  .cert-left { flex: 1 1 520px; min-width: 320px; }
+  .badges-row { margin-top: 30px; gap: 16px; }
+
+  .badge-img { width: 160px; height: 160px; }
+  .cert-right { max-width: 420px; height: 600px; }
+  .certificate-img { max-height: 300px; }
+}
+
+/* ---------- XXL: >= 1400px (ULTRAWIDE) ---------- */
+@media (min-width: 1400px) {
+  .cert-wrap { padding: 22px 40px; height: 800px; margin-bottom: 60px; }
+  .cert-card { max-width: 1300px; padding: 28px; }
+
+  .cert-title h2 { font-size: 32px; }
+  .cert-title .pill { font-size: 32px; }
+
+  .cert-content { gap: 28px; }
+  .cert-left { flex: 1 1 520px; min-width: 360px; }
+  .badges-row { margin-top: 50px; gap: 18px; }
+
+  .badge-img { width: 180px; height: 180px; }
+  .cert-right { max-width: 460px; height: 600px;}
+  .certificate-img { max-height: 360px; }
+  .cert-preview-outer{height: 400px;}
+  .cert-preview-inner{height: 350px;}
+}
+
+/* Accessibility nicety: ensure focus outlines visible on dots and buttons */
+.dots-row .dot:focus,
+.view-btn:focus {
+  outline: 3px solid rgba(174,232,108,0.24);
+  outline-offset: 4px;
+}

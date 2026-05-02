@@ -1,0 +1,186 @@
+.enroll-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.36);
+  display: flex;
+  justify-content: center;
+  align-items: center; /* center vertically */
+  padding: 0; /* remove top padding since we center */
+  z-index: 99999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+.enroll-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.enroll-card {
+  width: 920px;
+  max-width: calc(100% - 32px);
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 28px 60px rgba(6, 20, 35, 0.18);
+  overflow: hidden;
+  transform: translateY(-40px) scale(0.995);
+  opacity: 0;
+  transition: transform 360ms cubic-bezier(.2,.9,.2,1), opacity 320ms ease;
+  position: relative;
+}
+
+ .enroll-card.slide {
+  transform: translateY(0) scale(1); /* slide into center */
+  opacity: 1;
+}
+
+/* ---------- Close button ---------- */
+.enroll-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: #222;
+  line-height: 1;
+  padding: 6px;
+}
+
+/* ---------- Content layout ---------- */
+.enroll-content {
+  display: flex;
+  gap: 20px;
+  padding: 26px;
+  align-items: stretch;
+}
+
+/* Left = form, Right = image/info */
+.enroll-left { flex: 1.08; }
+.enroll-right { width: 320px; min-width: 260px; display:flex; align-items:center; justify-content:center; padding-left:8px; border-left:1px solid #f2f2f2; }
+
+/* ---------- Right card content ---------- */
+.enroll-right-card { text-align: center; padding: 6px 8px; }
+.enroll-thumb { width: 220px; height: auto; border-radius:10px; display:block; margin: 0 auto 10px; object-fit:cover; }
+.enroll-right-card h3 { margin: 6px 0 4px; font-size:18px; color:#222; font-weight:700; }
+.enroll-right-card p { margin: 0; font-size:13px; color:#555; }
+
+/* ---------- Form title / highlight ---------- */
+.form-title { margin: 0 0 10px; font-size:20px; font-weight:700; color:#222; }
+.form-title .highlight {
+  display:inline-block;
+  background: linear-gradient(90deg, rgba(174,232,108,1) 10%, rgba(105,178,21,0.98) 100%);
+  color:#092202;
+  padding:6px 12px;
+  border-radius:30px;
+  font-weight:800;
+  font-size:30px;
+}
+
+/* ---------- Form grid (2 columns) ---------- */
+.contact-form { width:100%; }
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 14px;
+  align-items:start;
+}
+
+/* each label block */
+.form-grid label,
+.contact-form > label {
+  display:flex;
+  flex-direction:column;
+  font-size:13px;
+  color:#222;
+  font-weight:600;
+}
+
+/* inputs / selects / textarea */
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form select,
+.contact-form textarea {
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #e7e7e7;
+  background:#fff;
+  font-size:14px;
+  color:#222;
+  outline:none;
+  transition: box-shadow .15s ease, border-color .12s ease;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: #88c255;
+  box-shadow: 0 8px 20px rgba(136,194,85,0.12);
+}
+
+/* Message full-width */
+/* .contact-form label[style] { textarea wrapper using inline gridColumn } */
+.contact-form textarea { min-height:110px; resize:vertical; padding:12px; }
+
+/* ---------- Mobile prefix (+91) ---------- */
+.mobile-wrapper { position: relative; width:100%; display:flex; align-items:center; }
+
+.mobile-prefix {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: white;
+  color:#2f5b2b;
+  padding:0px 10px;
+  border-radius:8px;
+  font-weight:700;
+  pointer-events:none;
+}
+.mobile-wrapper input { padding-left:64px; }
+
+/* ---------- Submit button (brown) ---------- */
+.form-actions { grid-column: 1 / -1; display:flex; justify-content:center; margin-top:12px; }
+.btn-send {
+  background: #5b2f12; /* brown */
+  color: #fff;
+  padding: 12px 34px;
+  border-radius: 12px;
+  border: none;
+  font-weight:700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(91,47,18,0.18);
+}
+.btn-send:active { transform: translateY(1px); }
+
+/* ---------- Error message ---------- */
+.error-msg { color:#dc2f2f; font-size:13px; margin-top:6px; }
+
+/* ---------- small helper styles ---------- */
+.req { color:#c33; margin-left:0px; font-weight:700; font-size:12px; }
+
+/* ---------- Responsive behavior ---------- */
+@media (max-width: 980px) {
+  .enroll-content { flex-direction: column; padding:18px; }
+  .enroll-right { width:100%; border-left:none; order:-1; padding:0 6px 8px; }
+  .form-grid { grid-template-columns: 1fr; gap:10px; }
+  .enroll-card { width: calc(100% - 24px); margin: 8px; border-radius:12px; }
+  .mobile-prefix { left:10px; }
+  .mobile-wrapper input { padding-left:56px; }
+  .enroll-thumb { width:100%; max-width:420px; }
+}
+
+.mobile-wrapper input { padding-left:64px; }
+
+/* responsive: reduce left padding on small screens */
+@media (max-width: 980px) {
+  .enroll-content { flex-direction: column; padding:18px; }
+  .enroll-right { width:100%; border-left:none; order:-1; padding:0 6px 8px; }
+  .form-grid { grid-template-columns: 1fr; gap:10px; }
+  .enroll-card { width: calc(100% - 24px); margin: 8px; border-radius:12px; }
+  .mobile-prefix { left:10px; top:50%; transform:translateY(-50%); }
+  .mobile-wrapper input { padding-left:56px; }
+  .enroll-thumb { width:100%; max-width:420px; }
+}

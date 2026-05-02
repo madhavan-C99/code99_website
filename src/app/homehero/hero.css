@@ -1,0 +1,442 @@
+/* =====================
+   BASE HERO LAYOUT
+===================== */
+
+.hero {
+  width: 100%;
+  padding: 40px 20px;
+  position: relative;
+}
+
+.hero-inner {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+}
+
+.hero-left {
+  flex: 1.4;
+}
+
+.hero-right {
+  flex: 1;
+}
+
+.hero-img {
+  width: 100%;
+  height: auto;
+}
+
+/* =====================
+   TEXT
+===================== */
+.eyebrow {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-size: 25px;
+  text-align: left;
+}
+
+.hero-title {
+  margin-bottom: 12px;
+  font-size: 40px;
+  line-height: 50px;
+  color: black !important;
+}
+
+.hero-sub {
+  margin-bottom: 18px;
+  text-align: justify;
+  font-size: 14px;
+  margin-left: 0;
+}
+
+/* CTA */
+.hero-cta {
+  margin-top: 10px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+}
+
+.btn.enroll {
+  background: var(--maroon);
+  color: #fff;
+  border: none;
+}
+
+/* =====================
+   RATINGS (ALWAYS VISIBLE)
+===================== */
+
+.ratings-row {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ratings-list {
+  display: flex;
+  flex-wrap: wrap;     /* IMPORTANT — allows wrapping on tablets */
+  list-style: none;
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+}
+
+.rating-soc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  padding: 5px;
+  background-color: #f3f6f4;
+}
+
+.fastarted-1 {
+  color: #eaa22c;
+}
+
+/* =====================
+   DETAIL BAR
+===================== */
+.detail-bar {
+  width: 80%;
+  max-width: 1200px;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 40px);
+  background: #4f1811;
+  padding: 18px 40px;
+  border-radius: 24px;
+  color: white;
+  display: flex;
+}
+
+.detail {
+  display: flex;
+  width: 100%;
+}
+
+.detail-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.detail-lines {
+  width: 2px;
+  height: 40px;
+  background: white;
+}
+
+.detail-card:last-child .detail-lines {
+  display: none;
+}
+
+
+
+
+/* for hero title responsiveness */
+@media (min-width: 1440px) {
+
+  .hero-title{
+    font-size: 50px;
+    line-height: 60px;
+  }
+
+}
+
+
+/* =====================
+   TABLET (1000px → 768px)
+   — SAME EXACT LAYOUT AS DESKTOP
+===================== */
+
+@media (max-width: 999px) and (min-width: 768px) {
+
+  .hero-inner {
+    flex-direction: row;
+  }
+
+  .hero-right {
+    display: block;
+  }
+
+  .ratings-row {
+    justify-content: flex-start;
+  }
+
+  /* allow ratings to wrap down without breaking alignment */
+  .ratings-list {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero-title {
+    font-size: 30px;
+    line-height: 40px;
+  }
+
+}
+
+/* =====================
+   MOBILE <768px
+===================== */
+
+@media (max-width: 767.98px) {
+
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .eyebrow{
+    text-align: center;
+    font-size: 17px;
+  }
+
+  .hero-right {
+    display: none; /* HIDE HERO IMAGE ON MOBILE */
+  }
+
+  .hero-title {
+    font-size: 40px;
+    line-height: 40px;
+  }
+
+  .hero-sub {
+    font-size: 12px;
+  }
+
+  /* ORDER: text → ratings → CTA */
+  .ratings-row {
+    order: 2;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .hero-cta {
+    order: 3;
+    justify-content: center;
+  }
+
+  /* center content */
+  .ratings-list {
+    justify-content: center;
+  }
+
+  /* hide detail bar */
+  .detail-bar {
+    display: none;
+  }
+}
+
+.hero-title {
+    font-size: 35px;
+    line-height: 40px;
+  }
+
+
+  
+@media (max-width: 575.98px){
+
+  .hero-title {
+    font-size: 25px;
+    line-height: 35px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+/* DETAIL BAR CSS AND RESPONSIVENESS */
+/* ============================
+   DETAIL BAR — DESKTOP + TABLET
+   (Auto-width flexible spacing)
+============================ */
+
+.detail-bar {
+  width: 80%;
+  max-width: 1200px;
+  background: #4f1811;
+  color: #fff;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -45px;
+  padding: 20px 40px;
+  border-radius: 22px;
+
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px; /* equal space between cards */
+}
+
+/* Each card takes only the width it needs */
+/* FLEX-AUTO BEHAVIOR */
+.detail-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  flex-grow: 1;     /* allows them to expand evenly */
+  flex-shrink: 1;   /* allows shrinking if needed */
+}
+
+.detail-icons{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon */
+.snap_icon {
+  width: 55px;
+  height: 55px;
+}
+
+/* Text block */
+.detail-flexs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-num {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.detail-sub {
+  font-size: 0.75rem;
+}
+
+/* Vertical divider */
+.detail-lines {
+  width: 2px;
+  height: 40px;
+  background: white;
+  position: absolute;
+  right: -10px; /* more centered divider */
+}
+
+/* Remove divider after last card */
+.detail-card:last-child .detail-lines {
+  display: none;
+}
+
+/* ============================
+   MOBILE (<768px)
+   Completely hidden
+============================ */
+@media (max-width: 767.98px) {
+  .detail-bar {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+  .detail-bar {
+    bottom: -70PX;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================
+   HERO TITLE RESPONSIVENESS ONLY
+===================== */
+
+/* Ultra-wide screens */
+@media (min-width: 1500px) {
+  .hero-title {
+    font-size: 50px;
+    line-height: 60px;
+  }
+}
+
+/* Large desktop */
+@media (max-width: 1499px) and (min-width: 1200px) {
+  .hero-title {
+    font-size: 44px;
+    line-height: 54px;
+  }
+}
+
+/* Standard desktop */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .hero-title {
+    font-size: 38px;
+    line-height: 48px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 991.98px) and (min-width: 768px) {
+  .hero-title {
+    font-size: 32px;
+    line-height: 42px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  .hero-title {
+    font-size: 28px;
+    line-height: 38px;
+  }
+}
+
+/* Small mobile */
+@media (max-width: 575.98px) {
+  .hero-title {
+    font-size: 25px;
+    line-height: 35px;
+  }
+}
+
+
+
+

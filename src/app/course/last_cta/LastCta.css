@@ -1,0 +1,213 @@
+:root{
+  --bg-left: #c7ee81;
+  --bg-right: #57b32a;
+  --text-dark: #2b1a11;
+  --muted: #1d1d1d;
+  --btn-bg: #3b1f10;
+  --btn-radius: 28px;
+  --container-max: 1180px;
+  --gap-base: 22px;
+}
+
+/* ---------- Base: Mobile-first (phones) ----------
+   Stacked column, image above text
+*/
+.last-cta- {
+  background: linear-gradient(90deg, var(--bg-left) 0%, var(--bg-right) 100%);
+  box-sizing: border-box;
+  margin-top: 7%;
+
+}
+
+.last-cta-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;    /* stack on mobile */
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px;
+}
+
+/* Ensure the image appears above the content on mobile */
+.cta-image {
+  order: -1;                 /* image first */
+  width: 88%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: block;
+  
+}
+.cta-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Text block */
+.cta-text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+
+}
+
+/* Title / paragraph / button responsive sizes */
+.cta-title {
+  margin: 0;
+  font-size: clamp(20px, 5.2vw, 28px);
+  line-height: 1.08;
+  font-weight: 800;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.cta-sub {
+  margin: 0;
+  max-width: 100%;
+  color: rgba(29,29,29,0.85);
+  font-size: clamp(13px, 3.4vw, 15px);
+  line-height: 1.5;
+}
+
+/* Button — wide and centered on mobile */
+.cta-btn {
+  display: inline-block;
+  width: min(92%, 360px);
+  text-align: center;
+  background: var(--btn-bg);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: var(--btn-radius);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 18px rgba(0,0,0,0.14); }
+
+/* ---------- SM: 576px - 767.98px (large phones) ----------
+   Still stacked, image above, slightly larger spacing
+*/
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .last-cta { padding: 22px 14px; }
+  .last-cta-inner { gap: 20px; padding: 10px; }
+  .cta-image { width: 72%; max-width: 600px; height: 500px; }
+  .cta-title { font-size: clamp(22px, 4.6vw, 30px); }
+  .cta-sub { font-size: 14px; max-width: 520px; }
+  .cta-btn { width: min(80%, 360px); padding: 12px 20px; margin-bottom: 15px; }
+}
+
+/* ---------- MD and UP: >= 768px ----------
+   TABLET and ALL DESKTOPS share the same two-column layout
+   (this makes tablet and desktop outputs identical)
+*/
+@media (min-width: 768px) {
+  .last-cta {
+    padding: 28px 20px;
+  }
+
+  .last-cta-inner {
+    flex-direction: row;         /* two-column */
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--gap-base);
+    padding: 16px;
+    text-align: left;
+  }
+
+  /* reset image order so it sits on the right */
+  .cta-image {
+    order: 0;
+    width: 40%;
+    max-width: 520px;
+    margin: 0;
+    display: block;
+  }
+
+  .cta-text {
+    width: 55%;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .cta-title {
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.04;
+  }
+
+  .cta-sub {
+    font-size: 15px;
+    max-width: 520px;
+  }
+
+  .cta-btn {
+    width: fit-content;
+    padding: 11px 20px;
+  }
+}
+
+/* ---------- Keep tablet and desktop identical further tuning ----------
+   Optional finer tuning per larger breakpoints but keeping same layout
+*/
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .last-cta-inner { gap: 28px; padding: 18px; }
+  .cta-text { width: 56%; }
+  .cta-image { width: 42%; max-width: 600px; }
+  .cta-title { font-size: clamp(26px, 2.2vw, 38px); }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .last-cta-inner { gap: 34px; padding: 22px; }
+  .cta-text { width: 58%; }
+  .cta-image { width: 44%; max-width: 680px; }
+  .cta-title { font-size: clamp(28px, 1.9vw, 42px); }
+}
+
+@media (min-width: 1400px) {
+  /* .last-cta-inner { gap: 44px; padding: 28px; } */
+  .cta-text { width: 60%; }
+  .cta-image { width: 40%; max-width: 760px; }
+  .cta-title { font-size: clamp(32px, 1.6vw, 44px); }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cta-btn { transition: none !important; transform: none !important; }
+}
+
+/* Keep images from overflowing */
+.last-cta-inner img { max-width: 100%; height: auto; display: block; }
+
+
+@media (max-width: 575px){
+
+   .cta-image{
+    height: 450px;
+  }
+
+  .cta-btn{
+    margin-bottom: 15px;
+    width: min(40%, 360px);
+  }
+  
+}
+
+
+@media (max-width: 375px){
+
+  .cta-image{
+    height: 320px;
+  }
+
+  .cta-btn{
+    margin-bottom: 15px;
+  }
+
+}

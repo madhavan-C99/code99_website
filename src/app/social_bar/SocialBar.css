@@ -1,0 +1,138 @@
+/* Container */
+.social-bar-static {
+  position: fixed;
+  right: 0px;
+  top: 45%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+  pointer-events: auto;
+  -webkit-font-smoothing: antialiased;
+  border-radius: 10px;
+  padding: 13px 10px 13px 13px;
+  border: 0.5px solid gray;
+  box-shadow: rgba(50, 50, 93, 0.25) 0px 30px 60px -12px inset, 
+              rgba(0, 0, 0, 0.3) 0px 18px 36px -18px inset;
+}
+
+/* Item box */
+.social-item-static {
+  width: 35px;
+  height: 35px;
+  min-width: 35px;
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: black; /* will be overridden in default state below */
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 150ms ease, 
+              box-shadow 150ms ease, 
+              background 160ms ease, 
+              color 120ms ease;
+}
+
+/* ============================================================
+   DEFAULT STATE (NOW SHOWS OLD HOVER COLORS)
+   Brand Background + White Icon
+   ============================================================ */
+
+/* Instagram */
+.social-item-static[aria-label="Instagram"] {
+  background: linear-gradient(135deg, #d62976 0%, #feda75 100%);
+}
+.social-item-static[aria-label="Instagram"] .icon-static {
+  color: #fff !important;
+}
+
+/* YouTube */
+.social-item-static[aria-label="YouTube"] {
+  background: #FF0000;
+}
+.social-item-static[aria-label="YouTube"] .icon-static {
+  color: #fff !important;
+}
+
+/* Facebook */
+.social-item-static[aria-label="Facebook"] {
+  background: #1877F2;
+}
+.social-item-static[aria-label="Facebook"] .icon-static {
+  color: #fff !important;
+}
+
+/* X */
+.social-item-static[aria-label="X"] {
+  background: black;
+}
+.social-item-static[aria-label="X"] .icon-static {
+  color: #fff !important;
+}
+
+/* Linkedin */
+.social-item-static[aria-label="Linkedin"] {
+  background: #0a66c2;
+}
+.social-item-static[aria-label="Linkedin"] .icon-static {
+  color: #fff !important;
+}
+
+/* Icon center */
+.icon-static {
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+/* ============================================================
+   HOVER STATE (NOW SHOWS OLD DEFAULT)
+   Black background + Brand icon color
+   ============================================================ */
+
+.social-item-static:hover,
+.social-item-static:focus {
+  background: black !important;
+  transform: translateX(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+}
+
+/* Restore brand icon colors on hover */
+.social-item-static[aria-label="Instagram"]:hover .icon-static {
+  color: #E1306C !important;
+}
+
+.social-item-static[aria-label="YouTube"]:hover .icon-static {
+  color: #FF0000 !important;
+}
+
+.social-item-static[aria-label="Facebook"]:hover .icon-static {
+  color: #1877F2 !important;
+}
+
+.social-item-static[aria-label="X"]:hover .icon-static {
+  color: #1DA1F2 !important;
+}
+
+.social-item-static[aria-label="Linkedin"]:hover .icon-static {
+  color: #0A66C2 !important;
+}
+
+/* Focus ring */
+.social-item-static:focus {
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18), 
+              0 0 0 3px rgba(33,150,243,0.12);
+}
+
+/* Hide on small screens */
+@media (max-width: 640px) {
+  .social-bar-static { display: none; }
+}

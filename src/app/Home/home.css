@@ -1,0 +1,586 @@
+.primary{
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+}
+
+.primary-nav{
+    background: linear-gradient(90deg,rgba(174, 232, 108, 1) 10%, rgba(105, 178, 21, 0.98) 100%);
+    margin: 0px;
+    padding: 10px;
+    display: flex;
+    gap: 500px;
+} 
+.primary-nav p:nth-child(1){
+    margin: 0px;
+    align-items: start;
+}
+.hero-img{
+    z-index: 10px;
+}
+
+.homectaimg{
+    position: absolute;
+    height: 450px;
+    width: 350px;
+    transform: translate(-370px ,-78px);
+}
+
+
+
+
+
+
+
+
+
+
+/* homecta */
+
+/* Base / Reset */
+.home-cta-outer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.home-cta {
+  width: 100%;
+  max-width: 100%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+  overflow: hidden;
+}
+
+/* inner overlay to ensure text readability regardless of bg */
+.home-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* content wrapper */
+.home-cta-inner {
+  position: relative; /* above overlay */
+  z-index: 1;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  color: #111;
+  min-height: 220px;
+}
+
+/* typography */
+.cta-eyebrow {
+  color: rgba(74, 11, 0, 1);
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0;
+}
+
+.cta-heading {
+  color: rgba(20, 20, 20, 0.96);
+  font-size: 20px;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.cta-copy {
+  color: #111;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  max-width: 68ch; /* keeps lines readable */
+  text-align: left;
+}
+
+/* CTA button */
+.cta-btn {
+  display: inline-block;
+  background: rgba(74, 11, 0, 1);
+  color: #fff;
+  padding: 10px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 6px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.cta-btn:focus,
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(74, 11, 0, 0.16);
+  outline: none;
+}
+
+/* Ensure good contrast if background is bright/dark */
+.home-cta-inner, .cta-btn { text-shadow: none; }
+
+/* -------------------- Breakpoints -------------------- */
+/* 1) xs: <=575.98px - phones (portrait) */
+@media (max-width: 575.98px) {
+  .home-cta { border-radius: 10px; }
+  .home-cta-inner { padding: 16px; min-height: 200px; }
+  .cta-eyebrow { font-size: 13px; }
+  .cta-heading { font-size: 18px; }
+  .cta-copy { font-size: 13px; max-width: 46ch; }
+  .cta-btn { padding: 10px 20px; font-size: 14px; }
+  .home-cta-outer {margin-top: 20%;}
+}
+
+/* 2) sm: 576px - 767.98px - larger phones / small landscape */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .home-cta { max-width: 1000px; }
+  .home-cta-inner { padding: 18px 20px; min-height: 220px; }
+  .cta-eyebrow { font-size: 14px; }
+  .cta-heading { font-size: 20px; }
+  .cta-copy { font-size: 14px; max-width: 56ch; }
+  .cta-btn { padding: 10px 26px; }
+}
+
+/* 3) md: 768px - 991.98px - tablets */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .home-cta { max-width: 1100px; }
+  .home-cta-inner { padding: 22px 36px; min-height: 260px; gap: 12px; }
+  .cta-eyebrow { font-size: 15px; }
+  .cta-heading { font-size: 22px; }
+  .cta-copy { font-size: 15px; max-width: 64ch; }
+  .cta-btn { padding: 12px 30px; font-size: 15px; }
+}
+
+/* 4) lg: 992px - 1199.98px - small desktops */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .home-cta { max-width: 1180px; }
+  .home-cta-inner { padding: 28px 48px; min-height: 300px; gap: 14px; }
+  .cta-eyebrow { font-size: 15px; }
+  .cta-heading { font-size: 24px; }
+  .cta-copy { font-size: 16px; max-width: 70ch; }
+  .cta-btn { padding: 12px 32px; font-size: 15px; }
+}
+
+/* 5) xl: 1200px - 1399.98px - large desktops */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .home-cta { max-width: 1280px; }
+  .home-cta-inner { padding: 36px 56px; min-height: 320px; }
+  .cta-eyebrow { font-size: 16px; }
+  .cta-heading { font-size: 26px; }
+  .cta-copy { font-size: 16px; max-width: 78ch; }
+  .cta-btn { padding: 14px 36px; font-size: 16px; }
+}
+
+/* 6) xxl: >=1400px - very large screens */
+@media (min-width: 1400px) {
+  .home-cta { max-width: 100%; }
+  .home-cta-inner { padding: 48px 80px; min-height: 360px; gap: 16px; }
+  .cta-eyebrow { font-size: 16px; }
+  .cta-heading { font-size: 28px; }
+  .cta-copy { font-size: 17px; max-width: 84ch; }
+  .cta-btn { padding: 16px 40px; font-size: 16px; border-radius: 34px; }
+  .home-cta-outer {margin-top: 7%;}
+}
+
+/* -------------------- Accessibility helpers -------------------- */
+.cta-btn:focus-visible {
+  outline: 3px solid rgba(255,255,255,0.14);
+  outline-offset: 2px;
+}
+
+/* Ensure background overlay does not block clicks */
+.home-cta::before { pointer-events: none; }
+
+
+
+
+
+
+
+
+
+
+/* ---------- Base / Mobile-first ---------- */
+.tp-partners {
+  width: 100%;
+  padding: 20px 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: #111;
+}
+
+/* Title */
+.tp-part-title {
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+  line-height: 1.1;
+}
+
+/* viewport container: visible window for each marquee */
+.tp-marquee-viewport {
+  width: 100%;
+  max-width: 1200px;
+  overflow: hidden;
+  box-sizing: border-box;
+  --marquee-gap: 24px;
+  padding: 6px 0;
+}
+
+/* marquee track (row that moves) */
+.tp-marquee,
+.tp-marquee-1 {
+  display: flex;
+  gap: var(--marquee-gap);
+  align-items: center;
+  white-space: nowrap;
+  box-sizing: content-box;
+  will-change: transform;
+  padding: 8px 0;
+}
+
+/* item */
+.tp-part-item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-sizing: border-box;
+  max-width: 240px; /* keeps very wide logos in check */
+}
+
+/* logo image */
+.tp-part-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48px; /* baseline, adjusted below per breakpoint */
+  object-fit: contain;
+}
+
+/* ---------- Animation (left movement) ---------- */
+/* This moves content left (so visual appears to scroll leftwards).
+   We'll play this with 'normal' on the top row and reversed on the bottom row. */
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); } /* assumes duplicated content length */
+}
+
+/* Apply animation to tracks */
+.tp-marquee {
+  animation-name: marquee-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  animation-duration: 60s; /* default - overridden per breakpoint below */
+  animation-direction: normal; /* leftwards motion */
+}
+
+/* Bottom row moves the opposite way: reverse the same animation */
+.tp-marquee-1 {
+  animation-name: marquee-scroll;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: running;
+  animation-duration: 60s;
+  animation-direction: reverse; /* rightwards motion */
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tp-marquee, .tp-marquee-1 {
+    animation: none;
+  }
+}
+
+/* ---------- Responsive adjustments for 6 breakpoints ---------- */
+
+/* 1) xs <=575.98px */
+@media (max-width: 575.98px) {
+  .tp-part-title { font-size: 18px; padding: 0 8px; }
+  .tp-marquee-viewport { max-width: 100%; --marquee-gap: 12px; }
+  .tp-part-item img { max-height: 36px; }
+  .tp-marquee, .tp-marquee-1 { animation-duration: 10s; } /* faster to keep visual density */
+}
+
+/* 2) sm 576px - 767.98px */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .tp-part-title { font-size: 20px; }
+  .tp-marquee-viewport { max-width: 720px; --marquee-gap: 14px; }
+  .tp-part-item img { max-height: 42px; }
+  .tp-marquee, .tp-marquee-1 { animation-duration: 10s; }
+}
+
+/* 3) md 768px - 991.98px */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .tp-part-title { font-size: 22px; }
+  .tp-marquee-viewport { max-width: 100%; --marquee-gap: 18px; }
+  .tp-part-item img { max-height: 50px; }
+  .tp-marquee, .tp-marquee-1 { animation-duration: 10s; }
+}
+
+/* 4) lg 992px - 1199.98px */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .tp-part-title { font-size: 24px; }
+  .tp-marquee-viewport { max-width: 100%; --marquee-gap: 20px; }
+  .tp-part-item img { max-height: 60px;}
+  .tp-marquee, .tp-marquee-1 { animation-duration: 10s; }
+}
+
+/* 5) xl 1200px - 1399.98px */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .tp-part-title { font-size: 26px; }
+  .tp-marquee-viewport { max-width: 100%; --marquee-gap: 26px; }
+  .tp-part-item img { max-height: 68px; }
+  .tp-marquee, .tp-marquee-1 { animation-duration: 10s; }
+}
+
+/* 6) xxl >=1400px */
+@media (min-width: 1400px) {
+  .tp-part-title { font-size: 28px; }
+  .tp-marquee-viewport { max-width: 1400px; --marquee-gap: 32px; }
+  .tp-part-item img { max-height: 84px; }
+  .tp-marquee, .tp-marquee-1 { animation-duration: 10s; }
+}
+
+/* ---------- Minor helpers ---------- */
+/* space between stacked marquees */
+.tp-marquee-viewport + .tp-marquee-viewport { margin-top: 8px; }
+
+/* prevent logos from stretching and keep consistent padding */
+.tp-part-item { padding: 6px; }
+
+/* small focus outline for keyboard users */
+.tp-part-item img:focus { outline: 3px solid rgba(174,232,108,0.22); outline-offset: 4px; }
+
+/* if you wrap logos in anchors, ensure anchor is inline-block */
+.tp-part-item a { display: inline-block; }
+
+/* make sure duplicated content doesn't wrap mid-logo */
+.tp-marquee, .tp-marquee-1 { white-space: nowrap; }
+
+
+
+
+
+
+
+
+
+
+
+/* LastCTA.css - mobile-first responsive (xs, sm, md, lg, xl, xxl) */
+
+/* Base reset */
+.last-cta-outer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  box-sizing: border-box;
+  margin: 0; /* outer spacing controlled where used */
+  margin-top: 7%;
+}
+
+/* full-width colored band */
+.last-cta {
+  width: 100%;
+  background: #AEE86C; /* light green band — matches screenshot */
+  display: block;
+  position: relative; /* phone positioned relative to this container */
+  overflow: visible;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  margin-top: 60PX;
+}
+
+/* container inside band to center content and limit width */
+.last-cta .cta-content {
+  width: 75%;
+  padding: 12px 0;
+  display: block;
+  color: #071010; /* dark text */
+}
+
+/* typography */
+.cta-eyebrow {
+  margin: 0 0 10px 0;
+  color: rgba(74, 11, 0, 1);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.cta-heading {
+  margin: 0 0 12px 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #0b1b16; /* near-black */
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.cta-copy {
+  margin: 0 0 18px 0;
+  font-size: 14px;
+  color: #071010;
+  max-width: 58ch; /* narrow measure to match screenshot */
+  line-height: 1.5;
+}
+
+/* action button — dark maroon with arrow */
+.cta-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(74, 11, 0, 1);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  margin-top: 10px;
+}
+
+.cta-action:hover,
+.cta-action:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+  outline: none;
+}
+
+/* arrow span for small arrow glyph (keeps text selectable) */
+.cta-arrow { font-size: 16px; line-height: 1; }
+
+/* PHONE MOCKUP (right) */
+.cta-phone {
+  position: absolute;
+  right: 40px;
+  top: 45%;
+  left: 60%;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none; /* purely decorative */
+}
+
+/* phone image size baseline */
+.cta-phone-img {
+  display: block;
+  height: auto;
+  border-radius: 28px;
+  transform: translateY(-6px);
+}
+
+
+
+/* 1) xs - <=575.98px
+   - phone moves below content and becomes smaller
+   - stacked layout with generous padding
+*/
+
+@media (max-width: 375px) {
+  .last-cta { padding: 28px 12px;height: 550px; }
+  .last-cta .cta-content { width: 100%; max-width: 100%; padding-right: 12px; text-align: center;  }
+  .cta-heading { font-size: 20px; }
+  .cta-copy { font-size: 13px; max-width: 100%; margin-bottom: 12px; }
+  .cta-action { padding: 10px 16px; font-size: 14px; border-radius: 22px; }
+
+  /* phone drops below content, centered */
+.cta-phone { transform: none; text-align: center; top: 49.5%; left:15%}  
+.cta-phone-img { width: 250px; border-radius: 16px; height: 300px; } 
+}
+
+@media (min-width: 375px) and (max-width: 575.98px) {
+  .last-cta { padding: 28px 12px;height: 600px; }
+  .last-cta .cta-content { width: 100%; max-width: 100%; padding-right: 12px; text-align: center;  }
+  .cta-heading { font-size: 20px; }
+  .cta-copy { font-size: 13px; max-width: 100%; margin-bottom: 12px; }
+  .cta-action { padding: 10px 16px; font-size: 14px; border-radius: 22px; }
+
+  /* phone drops below content, centered */
+.cta-phone { transform: none; text-align: center; top: 53.5%; left:25%}  
+.cta-phone-img { width: 250px; border-radius: 16px; height: 300px; }
+
+.last-cta-outer{
+  margin-top: 0;
+}
+}
+
+/* 2) sm - 576px - 767.98px
+   - still stacked, larger text, phone smaller centered under content
+*/
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .cta-content { width: 100%; max-width: 100%; padding: 12px; margin: auto; text-align: center;}
+  .last-cta { padding: 32px 16px; height: 550px; }
+  .cta-heading { font-size: 22px; }
+  .cta-copy { font-size: 13.5px; max-width: 100%; }
+ .cta-phone { transform: none; text-align: center; top: 49.5%; left: 30%;}  
+ .cta-phone-img { width: 250px; border-radius: 18px; height: 300px; }
+}
+
+/* 3) md - 768px - 991.98px
+   - content left with more spacing; phone moves to the right but may still sit below if space tight
+*/
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .last-cta { padding: 36px 20px; }
+  .cta-content { width: 35%; max-width: 400px; margin-left: 40px; }
+  .cta-heading { font-size: 24px; }
+  .cta-copy { font-size: 14px; max-width: 60ch; }
+  /* for medium screens keep phone absolutely positioned but smaller */
+  .cta-phone { position: absolute; right: 28px; top: 36.5%; transform: translateY(-50%); }
+  .cta-phone-img { width: 300px; height: 470px; border-radius: 22px; margin-left: 30PX; }
+}
+
+/* 4) lg - 992px - 1199.98px
+   - wide layout: left aligned content, phone pinned at right overlapping band like screenshot
+*/
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .last-cta { padding: 44px 32px; }
+  .cta-content { width: 38%; max-width: 580px; margin-left: 40px; } /* leaves right room for phone */
+  .cta-heading { font-size: 26px; }
+  .cta-copy { font-size: 15px; }
+  .cta-phone { right: 48px; top: 37.5%; }
+  .cta-phone-img { width: 340px; height: 470px; border-radius: 26px; margin-left: 50PX; }
+}
+
+/* 5) xl - 1200px - 1399.98px */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .last-cta { padding: 56px 40px; }
+  .cta-content { width: 58%; max-width: 700px; margin-left: 56px; }
+  .cta-heading { font-size: 28px; }
+  .cta-copy { font-size: 15px; max-width: 58ch; }
+  .cta-phone { right: 60px;top: 36%; }
+  .cta-phone-img { width: 380px; height: 480px; border-radius: 28px; margin-left: 60PX; }
+}
+
+/* 6) xxl - >=1400px (match screenshot proportions)
+   - larger left copy area and phone pinned larger on right
+*/
+@media (min-width: 1400px) {
+  .last-cta { padding: 72px 56px; }
+  .cta-content { width:75%; max-width: 780px; margin-left: 80px; }
+  .cta-heading { font-size: 32px; }
+  .cta-copy { font-size: 16px; max-width: 60ch; }
+  .cta-phone { right: 80px; top: 36%; }
+  .cta-phone-img { width: 420px; height:530px; border-radius: 30px; margin-left: 70PX; }
+}
+
+/* Accessibility helper */
+.cta-action:focus-visible {
+  outline: 3px solid rgba(255,255,255,0.12);
+  outline-offset: 3px;
+}

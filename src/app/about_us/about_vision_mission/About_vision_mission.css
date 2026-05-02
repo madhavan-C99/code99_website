@@ -1,0 +1,307 @@
+/* Base — mobile-first (XS + SM) */
+.avm-section-vm {
+  box-sizing: border-box;
+  padding: 18px 14px;
+  max-width: 100%;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #111;
+  margin-top: 0 !important;
+}
+
+.avm-title-vm {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  line-height: 1.12;
+  color: black;
+}
+
+.avm-title-highlight-vm {
+  display: inline-block;
+  background: #AEE86C;
+  color: black;
+  padding: 6px 10px;
+  border-radius: 999px;
+  margin: 0 8px;
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.03);
+}
+
+.avm-cards-vm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avm-card-vm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+
+/* Icon */
+.avm-icon-vm {
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.avm-img-vm {
+  width: 72px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Card texts */
+.avm-card-title-vm {
+  font-size: 14px;
+  font-weight: 800;
+  margin: 8px 0 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.avm-card-title-highlights-vm {
+  color: #AEE86C;
+  margin-left: 6px;
+}
+
+.avm-card-text-vm {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.55;
+  max-width: 96%;
+  margin: 0 auto;
+}
+
+
+/* ===========================================================
+   XS — Up to 575.98px
+   =========================================================== */
+@media (max-width: 575.98px) {
+  .avm-title-vm { font-size: 18px; margin-bottom: 12px; }
+  .avm-icon-vm { width: 150px; height: 150px; }
+  .avm-img-vm { width: 140px; height: 140px;  }
+  .avm-card-title-vm { font-size: 13px; }
+  .avm-card-text-vm { font-size: 13px; }
+  .avm-card-vm { padding: 12px; }
+
+   .avm-cards-vm {
+    flex-direction: column;
+    gap: 32px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .avm-card-vm + .avm-card-vm {
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+}
+
+
+/* ===========================================================
+   SM — 576px to 767.98px
+   =========================================================== */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .avm-title-vm { font-size: 20px; margin-bottom: 16px; }
+  .avm-card-vm { padding: 14px; }
+  .avm-icon-vm { width: 88px; height: 88px; }
+  .avm-img-vm { width: 64px; }
+
+  .avm-cards-vm {
+    flex-direction: column;
+    gap: 32px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .avm-card-vm + .avm-card-vm {
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+}
+
+
+/* ===========================================================
+   MD — 768px to 991.98px
+   SWITCH → 3-COLUMN HORIZONTAL LAYOUT
+   =========================================================== */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .avm-title-vm { font-size: 22px; margin-bottom: 22px; }
+
+  .avm-cards-vm {
+    flex-direction: column;
+    gap: 32px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .avm-card-vm {
+    flex: 1 1 0;
+    max-width: 360px;
+    padding: 20px 18px;
+  }
+
+  .avm-card-vm + .avm-card-vm {
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+  .avm-icon-vm { width: 120px; height: 120px; }
+  .avm-img-vm { width: 92px; }
+  .avm-card-title-vm { font-size: 15px; }
+}
+
+
+/* ===========================================================
+   LG — 992px to 1199.98px (Desktop)
+   =========================================================== */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .avm-title-vm { font-size: 26px; margin-bottom: 30px; }
+
+  .avm-card-vm {
+    max-width: 380px;
+    padding: 26px 22px;
+  }
+
+  .avm-card-vm + .avm-card-vm {
+    border-left: 1px solid rgba(0,0,0,0.06);
+    padding-left: 36px;
+  }
+
+  .avm-icon-vm { width: 140px; height: 140px; }
+  .avm-img-vm { width: 112px; }
+  .avm-card-text-vm { font-size: 15px; max-width: 360px; }
+}
+
+
+/* ===========================================================
+   XL — 1200px to 1399.98px
+   =========================================================== */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .avm-title-vm { font-size: 28px; margin-bottom: 34px; }
+
+  .avm-card-vm {
+    max-width: 420px;
+    padding: 30px 24px;
+  }
+
+  .avm-card-vm + .avm-card-vm { padding-left: 40px; }
+
+  .avm-icon-vm { width: 150px; height: 150px; }
+  .avm-img-vm { width: 120px; }
+  .avm-card-text-vm { font-size: 16px; }
+}
+
+
+/* ===========================================================
+   XXL — 1400px and above
+   =========================================================== */
+@media (min-width: 1400px) {
+  .avm-title-vm { font-size: 32px; margin-bottom: 40px; }
+
+  .avm-card-vm {
+    max-width: 500px;
+    padding: 36px 28px;
+  }
+
+  .avm-card-vm + .avm-card-vm { padding-left: 48px; }
+
+  .avm-icon-vm { width: 170px; height: 170px; }
+  .avm-img-vm { width: 140px; }
+  .avm-card-title-vm { font-size: 18px; }
+  .avm-card-text-vm { font-size: 17px; max-width: 480px;}
+}
+
+
+
+
+
+
+
+
+
+
+
+/* to alter vision mission values heading according to the responsiveness */
+/* =============================================
+   RESPONSIVE FONT SIZE: Mission Vision Values
+   ============================================= */
+
+/* Base (mobile first) */
+.avm-title-vm {
+  font-size: 20px !important;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* ---------- XS <= 575px ---------- */
+@media (max-width: 575.98px) {
+  .avm-title-vm {
+    font-size: 20px !important;
+  }
+}
+
+/* ---------- SM: 576px – 767px ---------- */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .avm-title-vm {
+    font-size: 22px !important;
+  }
+}
+
+/* ---------- MD: 768px – 991px ---------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .avm-title-vm {
+    font-size: 24px !important;
+  }
+}
+
+/* ---------- LG: 992px – 1199px ---------- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .avm-title-vm {
+    font-size: 26x !important;
+  }
+}
+
+/* ---------- XL: 1200px – 1399px ---------- */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .avm-title-vm {
+    font-size: 28px !important;
+  }
+}
+
+/* ---------- XXL: >= 1400px ---------- */
+@media (min-width: 1400px) {
+  .avm-title-vm {
+    font-size: 30px !important;
+  }
+}
+
+
+
+/* ===========================================================
+   Vertical dividers between Mission / Vision / Values
+   Desktop & above only
+   =========================================================== */
+@media (min-width: 992px) {
+
+  /* Ensure cards stretch to same height */
+  .avm-cards-vm {
+    align-items: stretch;
+  }
+
+  /* Add vertical line to Mission and Vision cards only */
+  .avm-card-vm:not(:last-child) {
+    border-right: 1px solid #D9D9D9;
+    padding-right: 36px; /* spacing from divider */
+  }
+
+}
+
